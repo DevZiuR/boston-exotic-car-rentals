@@ -70,9 +70,8 @@ const About = () => {
       <div className="w-full max-w-[94vw] mx-auto flex flex-col items-center text-center">
         {/* Editorial Headline with Inline Photo Windows */}
         <h2
-          className="about-statement w-full mx-auto text-center font-normal text-white select-text"
+          className="about-statement w-full mx-auto text-center font-normal text-white select-text text-[clamp(3.5rem,14vw,4.5rem)] md:text-[clamp(2.5rem,min(11vw,15.5vh),11rem)]"
           style={{
-            fontSize: "clamp(2.5rem, min(11vw, 15.5vh), 11rem)",
             lineHeight: 0.95,
           }}
         >

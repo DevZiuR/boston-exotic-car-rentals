@@ -116,7 +116,7 @@ const Footer = () => {
               Made with <span className="text-red-500">♥</span> in New York
             </span>
 
-            <div className="order-1 md:order-2 bg-black px-8 -mt-20 md:-mt-24 z-10 text-center">
+            <div className="order-1 md:order-2 bg-transparent px-8 -mt-20 md:-mt-24 z-10 text-center">
               <img
                 src="/images/logo.png"
                 alt="Smoove Luxury Transportation"
