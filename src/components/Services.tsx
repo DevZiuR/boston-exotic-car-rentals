@@ -51,8 +51,9 @@ const Services = () => {
                 <span className="w-8 h-[2px] bg-[#b3122e]"></span>
                 Live Booking Directory
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white font-serif leading-[1.05] tracking-tight">
-                Book Our Services.
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white leading-[1.05] tracking-tight">
+                <span className="font-heading uppercase">BOOK OUR{" "}</span>
+                <span className="about-statement italic lowercase text-[1.1em]">services.</span>
               </h2>
               <p className="text-zinc-400 text-base md:text-lg font-sans leading-relaxed pt-1">
                 Select any vehicle, chauffeur route, photoshoot, or celebration package below for instant 24/7 online scheduling.

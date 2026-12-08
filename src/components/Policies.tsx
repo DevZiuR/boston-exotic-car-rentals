@@ -1,153 +1,126 @@
-import {
-  CircleDollarSign,
-  Laptop,
-  Car,
-  Cigarette,
-  Clock,
-  CalendarX2,
-  Sparkles
-} from "lucide-react";
-import { RevealOnScroll, StaggerContainer, StaggerItem } from "./RevealOnScroll";
+import { RevealOnScroll } from "./RevealOnScroll";
+import { BOOKING_URL } from "./Header";
 
-interface PolicyItem {
+interface PolicyRow {
   id: string;
-  icon: React.ReactNode;
+  figure: string;
   title: string;
-  content: React.ReactNode;
+  body: string;
 }
 
-const policies: PolicyItem[] = [
+const POLICY_ROWS: PolicyRow[] = [
   {
     id: "deposit",
-    icon: <CircleDollarSign className="w-7 h-7 text-[#b3122e]" />,
-    title: "50% Deposit & Accepted Payments",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        A <span className="text-white font-bold">50% non-refundable deposit</span> is required to secure your reservation.
-        The remaining balance must be paid no later than <span className="text-white font-semibold">5 hours prior</span> to your scheduled pickup time.
-        <span className="block mt-2 font-semibold text-white">Accepted payment methods include Zelle, Apple Pay, and Cash App only.</span>
-      </p>
-    ),
+    figure: "50%",
+    title: "Deposit",
+    body: "Non-refundable, required to reserve. Balance due at least 5 hours before pickup. Zelle, Apple Pay and Cash App only.",
   },
   {
-    id: "expedited",
-    icon: <Laptop className="w-7 h-7 text-[#b3122e]" />,
-    title: "Expedited & Cash Handling Fees",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        Reservations made <span className="text-white font-semibold">within 24 hours</span> of the scheduled pickup will incur a <span className="text-white font-bold">$20 expedited booking fee</span>.
-        For bookings requiring the business owner to collect cash in person, an additional <span className="text-white font-bold">$20 handling fee</span> will be applied.
-      </p>
-    ),
+    id: "cancellations",
+    figure: "Credit",
+    title: "Cancellations",
+    body: "Deposits can be credited to a future booking with advance notice. Last-minute cancellations or late final payment forfeit the deposit.",
   },
   {
-    id: "tolls",
-    icon: <Car className="w-7 h-7 text-[#b3122e]" />,
-    title: "NYC Congestion & State Line Tolls",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        Trips that involve travel to or through New York City will include a <span className="text-white font-bold">$9 congestion/toll surcharge</span>.
-        Long-distance travel or trips across state lines will be assessed an <span className="text-white font-semibold">additional mileage and toll fee</span>, discussed at the time of booking.
-      </p>
-    ),
+    id: "overtime",
+    figure: "+1 hr",
+    title: "Overtime",
+    body: "All bookings are time-based. Running over adds a full hour. Plan for traffic, as time isn't adjusted for delays.",
+  },
+  {
+    id: "booking-fees",
+    figure: "$20",
+    title: "Booking fees",
+    body: "$20 for bookings within 24 hours of pickup. $20 more if cash must be collected in person.",
+  },
+  {
+    id: "tolls-distance",
+    figure: "$9",
+    title: "Tolls and distance",
+    body: "$9 congestion and toll surcharge for trips to or through New York City. Long-distance and interstate trips have added mileage and tolls, quoted at booking.",
   },
   {
     id: "smoking",
-    icon: <Cigarette className="w-7 h-7 text-[#b3122e]" />,
-    title: "Smoking Policy ($180 Fee)",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        Smoking is permitted inside the vehicle <span className="text-white font-semibold">upon request</span> and will incur a <span className="text-white font-bold">$180 smoking fee</span>.
-        This fee covers mandatory deep cleaning and air sanitization to maintain the vehicle's pristine luxury standards.
-      </p>
-    ),
-  },
-  {
-    id: "time",
-    icon: <Clock className="w-7 h-7 text-[#b3122e]" />,
-    title: "Time-Based Bookings & Delays",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        <span className="text-white font-bold">All bookings are time-based.</span> If your trip exceeds the reserved time, an additional hour will automatically be charged.
-        Please allow for traffic delays when scheduling your reservation, as time cannot be adjusted due to unforeseen congestion.
-      </p>
-    ),
-  },
-  {
-    id: "cancellation",
-    icon: <CalendarX2 className="w-7 h-7 text-[#b3122e]" />,
-    title: "Cancellations & Deposit Credits",
-    content: (
-      <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-        Deposits are non-refundable but may be <span className="text-white font-semibold">credited toward a future booking</span> if advance notice is provided.
-        Last-minute cancellations or failure to remit final payment on time will result in <span className="text-white font-bold">forfeiture of the deposit</span>.
-      </p>
-    ),
+    figure: "$180",
+    title: "No smoking or vaping",
+    body: "A $180 deep-cleaning and sanitization fee applies.",
   },
 ];
 
 const Policies = () => {
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = document.getElementById("contact");
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section id="policies" className="py-20 md:py-32 bg-black text-white overflow-hidden relative">
-
-      {/* Background ambient glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#b3122e]/5 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Section Header (Follows the section divider) */}
+    <section
+      id="policies"
+      className="py-20 md:py-28 bg-black text-white overflow-hidden border-b border-white/10"
+    >
+      <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
         <RevealOnScroll isHeading>
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-20">
-
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-white uppercase tracking-wide leading-tight">
-              Policies &amp; Booking Guidelines
-            </h2>
-
-            <div className="w-16 h-[2px] bg-[#b3122e] mt-6" />
-          </div>
+          <h2 className="text-white leading-[1.0] tracking-[-0.02em] mb-12 md:mb-16">
+            <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
+              BEFORE YOU{" "}
+            </span>
+            <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
+              ride.
+            </span>
+          </h2>
         </RevealOnScroll>
 
-        {/* Policies Grid with Luxury Sequential Stagger */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-          {policies.map((policy) => (
-            <StaggerItem key={policy.id} className="h-full">
-              <div
-                className="group relative bg-[#0b0b0b] border border-white/10 rounded-2xl p-7 sm:p-9 transition-all duration-300 hover:border-white/30 hover:bg-[#111111] hover:shadow-2xl hover:-translate-y-1 flex flex-col h-full"
-              >
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-black flex items-center justify-center flex-shrink-0 transition-all duration-300">
-                    {policy.icon}
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold font-onest text-white tracking-tight leading-snug">
-                    {policy.title}
-                  </h3>
-                </div>
-
-                <div className="pl-0 sm:pl-2">
-                  {policy.content}
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-
-        {/* Note / Disclaimer */}
-        <RevealOnScroll delay={250} className="mt-14 max-w-3xl mx-auto text-center pt-4">
-          <p className="text-xs sm:text-sm text-gray-400 font-sans leading-relaxed">
-            Please review all policies prior to booking. For special inquiries, custom routes, or corporate arrangements,
-            feel free to reach out to our team at{" "}
-            <a
-              href="https://smooveluxurybooking.as.me/schedule/b24e2156"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white underline hover:text-[#b3122e] transition-colors"
+        {/* Stacked Rows */}
+        <div className="border-t border-white/[0.12]">
+          {POLICY_ROWS.map((row) => (
+            <div
+              key={row.id}
+              className="flex flex-col md:flex-row md:items-center gap-3 md:gap-10 py-8 border-b border-white/[0.12]"
             >
-              our scheduling portal
-            </a>.
-          </p>
-        </RevealOnScroll>
+              <div className="md:w-[220px] flex-shrink-0">
+                <span className="about-statement text-[72px] leading-none font-normal text-white block">
+                  {row.figure}
+                </span>
+              </div>
 
+              <div className="flex-1">
+                <h3 className="font-heading text-xl sm:text-2xl font-normal text-white uppercase tracking-wide">
+                  {row.title}
+                </h3>
+                <p className="mt-1.5 text-sm sm:text-base text-zinc-400 font-sans leading-relaxed">
+                  {row.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* End CTA */}
+        <div className="mt-12 md:mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <p className="text-sm sm:text-base text-zinc-400 font-sans">
+            Custom route or corporate booking?{" "}
+            <a
+              href="#contact"
+              onClick={handleContactClick}
+              className="text-white underline underline-offset-4 hover:text-[#b3122e] transition-colors"
+            >
+              Contact us.
+            </a>
+          </p>
+
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-btn inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm shadow-xl transition-colors duration-300 flex-shrink-0"
+          >
+            BOOK NOW
+          </a>
+        </div>
       </div>
     </section>
   );

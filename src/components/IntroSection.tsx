@@ -45,10 +45,11 @@ const IntroSection = () => {
 
           {/* Headline: Display serif, sentence case (no uppercase), clamp(2.5rem, 5.5vw, 5rem), 'arrival' in italic */}
           <h2
-            className="font-serif font-normal text-white leading-[1.08] tracking-[-0.015em] mb-6 sm:mb-8 text-center"
+            className="font-normal text-white leading-[1.08] tracking-[-0.015em] mb-6 sm:mb-8 text-center"
             style={{ fontSize: "clamp(2.5rem, 5.5vw, 5rem)" }}
           >
-            Every ride, an <em className="italic font-serif">arrival</em>.
+            <span className="font-heading uppercase">EVERY RIDE, AN{" "}</span>
+            <span className="about-statement italic lowercase text-[1.1em]">arrival.</span>
           </h2>
 
           {/* Subline: body #5b5b63, 18px, max-width 560px, centered */}

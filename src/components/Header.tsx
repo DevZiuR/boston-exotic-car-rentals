@@ -58,9 +58,10 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 40);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -128,32 +129,43 @@ const Header = () => {
     }
   }, [navigate]);
 
-  const isHomePage = location.pathname === "/";
+  const hasFullHero =
+    location.pathname === "/" || location.pathname.startsWith("/fleet/");
+  const isTransparent = hasFullHero && !scrolled;
 
   return (
-    <header className="fixed w-full z-50 bg-black border-b border-white/10 transition-all duration-300">
-      {/* Promo Top Bar 
-      {/* 
-      <div className="w-full bg-black py-2 text-center border-b border-white/10">
-        <span className="text-white text-[10px] md:text-xs font-bold tracking-widest uppercase">
-          ✨ Executive Luxury Transportation · Now Serving All 50 States + Countries 🌎
-        </span>
-      </div>
-      */}
+    <header
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-[250ms] ${
+        isTransparent
+          ? "bg-transparent border-b border-transparent"
+          : "bg-black/85 backdrop-blur-md border-b border-white/10"
+      }`}
+    >
+      {/* Soft top gradient behind transparent header so links stay readable */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed top-0 left-0 right-0 h-[160px] -z-10 transition-opacity duration-[250ms] ${
+          isTransparent ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)",
+        }}
+      />
 
-      {/* Below Top Bar Navbar */}
-      <div className="w-full bg-black px-4 sm:px-6 lg:px-6 py-1">
-        <div className="max-w-[1400px] mx-auto border border-white/20 bg-black rounded-none md:rounded-sm flex items-stretch min-h-[70px]">
+      {/* Navbar */}
+      <div className="w-full h-[88px] bg-transparent px-4 sm:px-6 lg:px-6 flex items-center">
+        <div className="w-full max-w-[1400px] h-full mx-auto bg-transparent flex items-center">
 
           {/* Logo Section */}
           <div
-            className="flex items-center px-3 sm:px-6 border-white/20 cursor-pointer"
+            className="flex items-center px-2 sm:px-4 cursor-pointer"
             onClick={() => handleNavClick({ name: "Home", id: "home" })}
           >
             <img
               src="/images/logo.png"
               alt="Smoove Luxury Transportation"
-              className="h-14 sm:h-18 md:h-20 lg:h-24 w-auto object-contain transition-all duration-300"
+              className="h-16 w-auto object-contain transition-all duration-300"
             />
           </div>
 
@@ -237,10 +249,14 @@ const Header = () => {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden lg:flex items-center px-6">
+          <div className="hidden lg:flex items-center px-4">
             <button
               onClick={() => window.open(BOOKING_URL, "_blank", "noopener,noreferrer")}
-              className="cta-btn py-3 px-10 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase transition-colors flex items-center justify-center whitespace-nowrap rounded-lg shadow-md"
+              className={`cta-btn py-3 px-8 uppercase transition-all duration-[250ms] flex items-center justify-center whitespace-nowrap rounded-sm ${
+                isTransparent
+                  ? "bg-transparent border border-white/70 hover:bg-white/10 text-white"
+                  : "bg-[#b3122e] hover:bg-[#8e0e24] border border-[#b3122e] text-white shadow-md"
+              }`}
             >
               Book Now
             </button>
@@ -287,12 +303,12 @@ const Header = () => {
         }`}
         style={{ top: 0 }}
       >
-        {/* Close bar at top — matches header height */}
-        <div className="bg-black border-b border-white/10 flex items-center justify-between px-4 py-4 min-h-[70px] sm:min-h-[90px] flex-shrink-0">
+        {/* Close bar at top — matches 88px header height */}
+        <div className="bg-black border-b border-white/10 flex items-center justify-between px-6 h-[88px] flex-shrink-0">
           <img
             src="/images/logo.png"
             alt="Smoove Luxury Transportation"
-            className="h-12 sm:h-14 w-auto object-contain"
+            className="h-16 w-auto object-contain"
           />
           <button
             onClick={() => setIsOpen(false)}

@@ -69,7 +69,9 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
           ? shouldReduceMotion
             ? { opacity: 1 }
             : { opacity: 1, y: 0 }
-          : undefined
+          : shouldReduceMotion
+            ? { opacity: 0 }
+            : { opacity: 0, y: effectiveY }
       }
       transition={{
         duration: computedDuration,
@@ -78,7 +80,7 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
       }}
       style={{
         ...style,
-        willChange: 'opacity, transform',
+        willChange: effectiveY === 0 ? 'opacity' : 'opacity, transform',
       }}
     >
       {children}

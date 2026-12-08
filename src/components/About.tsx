@@ -1,111 +1,127 @@
-import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import RevealOnScroll from "./RevealOnScroll";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { BOOKING_URL } from "./Header";
 
-gsap.registerPlugin(ScrollTrigger);
+interface PhotoPillProps {
+  src: string;
+  alt: string;
+  index: number;
+  reducedMotion: boolean;
+  brighten?: "grille" | "starlight";
+}
 
-const ABOUT_TEXT =
-  "We built Smoove around the arrival. Galaxy-roof Escalades, Maybachs, Rolls-Royces and Sprinters, driven by professional chauffeurs, for airport transfers, nights out, events and photoshoots.";
+const PhotoPill: React.FC<PhotoPillProps> = ({
+  src,
+  alt,
+  index,
+  reducedMotion,
+  brighten,
+}) => {
+  const imgFilter =
+    brighten === "grille"
+      ? "brightness(1.38) contrast(1.08)"
+      : brighten === "starlight"
+        ? "brightness(1.5) contrast(1.12)"
+        : undefined;
 
-const WORDS = ABOUT_TEXT.split(" ");
+  return (
+    <motion.span
+      aria-hidden="true"
+      initial={reducedMotion ? false : { width: 0, opacity: 0 }}
+      whileInView={{ width: "1.6em", opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.65,
+        delay: index * 0.12,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      style={{
+        height: "0.75em",
+        lineHeight: 0,
+        verticalAlign: "-0.08em",
+        border: "1px solid rgba(255, 255, 255, 0.18)",
+      }}
+      className="inline-flex items-center justify-center overflow-hidden rounded-full mx-[0.08em] select-none bg-zinc-900"
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={{
+          width: "1.6em",
+          height: "0.75em",
+          filter: imgFilter,
+        }}
+        className="max-w-none object-cover block pointer-events-none select-none"
+      />
+    </motion.span>
+  );
+};
 
 const About = () => {
-  const paragraphRef = useRef<HTMLParagraphElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mediaQuery.matches);
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setReducedMotion(e.matches);
-    };
-
-    mediaQuery.addEventListener?.("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener?.("change", handleChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion || !paragraphRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const words = paragraphRef.current?.querySelectorAll<HTMLElement>(".about-word");
-      if (!words || words.length === 0) return;
-
-      gsap.fromTo(
-        words,
-        { opacity: 0.15 },
-        {
-          opacity: 1,
-          stagger: 0.08,
-          ease: "none",
-          scrollTrigger: {
-            trigger: paragraphRef.current,
-            start: "top 85%",
-            end: "bottom 55%",
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, paragraphRef);
-
-    ScrollTrigger.refresh();
-    const refreshTimer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 350);
-
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      clearTimeout(refreshTimer);
-      window.removeEventListener("resize", handleResize);
-      ctx.revert();
-    };
-  }, [reducedMotion]);
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
     <section
       id="about"
-      className="relative bg-[#07070a] text-white py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10"
+      className="relative bg-black text-white min-h-[calc(100svh-88px)] flex flex-col justify-center items-center py-[48px] px-4 sm:px-6 lg:px-8 overflow-x-clip border-b border-white/10"
     >
-      <div className="container mx-auto max-w-4xl flex flex-col items-center text-center">
-        {/* Pill Badge */}
-        <RevealOnScroll className="flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.3)] mb-4 sm:mb-5">
-            <span className="text-[#b3122e] text-xs font-bold leading-none select-none" aria-hidden="true">✱</span>
-            <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-white">
-              ABOUT US
-            </span>
-          </div>
-        </RevealOnScroll>
-
-        {/* Large Editorial Statement with Scroll-Driven Word Reveal */}
-        <p
-          ref={paragraphRef}
-          className="about-statement text-[28px] sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-normal leading-[1.24] sm:leading-[1.2] md:leading-[1.22] tracking-[-0.015em] text-center max-w-4xl mx-auto text-white break-words"
+      <div className="w-full max-w-[94vw] mx-auto flex flex-col items-center text-center">
+        {/* Editorial Headline with Inline Photo Windows */}
+        <h2
+          className="about-statement w-full mx-auto text-center font-normal text-white select-text"
+          style={{
+            fontSize: "clamp(2.5rem, min(11vw, 15.5vh), 11rem)",
+            lineHeight: 0.95,
+          }}
         >
-          {WORDS.map((word, index) => (
-            <React.Fragment key={index}>
-              <span
-                className="about-word inline-block text-white"
-                style={{ opacity: reducedMotion ? 1 : 0.15 }}
-              >
-                {word}
-              </span>
-              {index < WORDS.length - 1 ? " " : ""}
-            </React.Fragment>
-          ))}
+          We built{" "}
+          <PhotoPill
+            src="/about/grille.webp"
+            alt="Luxury vehicle front grille"
+            index={0}
+            reducedMotion={reducedMotion}
+            brighten="grille"
+          />{" "}
+          Smoove
+          <br className="hidden md:block" />{" "}
+          around{" "}
+          <PhotoPill
+            src="/about/starlight.webp"
+            alt="Starlight galaxy headliner"
+            index={1}
+            reducedMotion={reducedMotion}
+            brighten="starlight"
+          />
+          <br className="hidden md:block" />{" "}
+          <em className="italic">the arrival.</em>{" "}
+          <PhotoPill
+            src="/about/door.webp"
+            alt="Chauffeur opening luxury coach door"
+            index={2}
+            reducedMotion={reducedMotion}
+          />
+        </h2>
+
+        {/* Supporting Line */}
+        <p
+          className="mt-[48px] font-sans text-sm sm:text-base text-white/75 leading-relaxed tracking-wide max-w-[640px] mx-auto text-center"
+          style={{ textWrap: "balance" }}
+        >
+          Professional chauffeurs in Escalades, Maybachs, Rolls-Royces and
+          Sprinters, for airport transfers, nights out, events and photoshoots.
         </p>
+
+        {/* CTA Button */}
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-[32px] cta-btn inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm shadow-xl transition-colors duration-300"
+        >
+          BOOK NOW
+        </a>
       </div>
     </section>
   );

@@ -1,85 +1,186 @@
+import { useEffect, useState, useCallback } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { BOOKING_URL } from "@/components/Header";
 import { RevealOnScroll, StaggerContainer, StaggerItem } from "./RevealOnScroll";
 
-// All photoshoot photos from /public/images/photoshoots/
-const photoshootImages = [
-  "/images/photoshoots/2.jpg",
-  "/images/photoshoots/3.jpg",
-  "/images/photoshoots/4.jpg",
-  "/images/photoshoots/5.jpg",
-  "/images/photoshoots/6.jpg",
-  "/images/photoshoots/1.jpg",
+interface PhotoshootItem {
+  src: string;
+  alt: string;
+  objectPosition: string;
+}
+
+const PHOTOSHOOT_IMAGES: PhotoshootItem[] = [
+  {
+    src: "/images/photoshoots/2.jpg",
+    alt: "Smoove Escalade photoshoot",
+    objectPosition: "50% 65%",
+  },
+  {
+    src: "/images/photoshoots/3.jpg",
+    alt: "Smoove night arrival photoshoot",
+    objectPosition: "50% 40%",
+  },
+  {
+    src: "/images/photoshoots/4.jpg",
+    alt: "Smoove Escalade interior photoshoot",
+    objectPosition: "50% 30%",
+  },
+  {
+    src: "/images/photoshoots/5.jpg",
+    alt: "Smoove luxury SUV doorway photoshoot",
+    objectPosition: "50% 75%",
+  },
+  {
+    src: "/images/photoshoots/6.jpg",
+    alt: "Smoove Maybach photoshoot",
+    objectPosition: "50% 55%",
+  },
+  {
+    src: "/images/photoshoots/1.jpg",
+    alt: "Smoove black Maybach editorial shoot",
+    objectPosition: "50% 68%",
+  },
 ];
 
 const Photoshoots = () => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+
+  const showPrev = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null ? null : (prev - 1 + PHOTOSHOOT_IMAGES.length) % PHOTOSHOOT_IMAGES.length
+    );
+  }, []);
+
+  const showNext = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null ? null : (prev + 1) % PHOTOSHOOT_IMAGES.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeIndex, closeLightbox, showPrev, showNext]);
+
   return (
-    <section id="photoshoots" className="py-20 md:py-32 bg-black text-white overflow-hidden">
+    <section
+      id="photoshoots"
+      className="pt-[64px] pb-0 bg-black text-white overflow-hidden border-b border-white/10"
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header (Follows the section divider) */}
+        {/* Centered Heading */}
         <RevealOnScroll isHeading>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-12 sm:mb-16">
-            <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-bold tracking-[0.25em] text-[#b3122e] uppercase block font-mono">
-                LIFESTYLE PHOTOSHOOTS
+          <div className="text-center mb-[48px]">
+            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
+              <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
+                SHOOT THE{" "}
               </span>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-white leading-[1.05] tracking-tight">
-                Shoot the Night.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <p className="text-gray-300 text-base sm:text-lg leading-relaxed font-sans md:hidden">
-                Book a Maybach, Rolls-Royce, Cullinan or Escalade by the hour for your next shoot. Choose your vehicle, bring your own photographer, and send us the address, date and time. Shoots available in all states.
-              </p>
-              <div>
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-btn inline-flex items-center justify-center px-10 py-4 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm transition-colors shadow-lg"
-                >
-                  Book a Shoot
-                </a>
-              </div>
-            </div>
+              <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
+                night.
+              </span>
+            </h2>
           </div>
         </RevealOnScroll>
 
-        {/* Photos Grid with Sequential Stagger */}
-        {photoshootImages && photoshootImages.length > 0 ? (
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {photoshootImages.map((imgSrc, idx) => (
-              <StaggerItem key={idx}>
-                <div
-                  className="group relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden rounded-2xl shadow-2xl bg-neutral-950 transition-all duration-500 hover:-translate-y-2 hover:shadow-white/10"
-                >
-                  <img
-                    src={imgSrc}
-                    alt=""
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none rounded-2xl" />
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        ) : (
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <StaggerItem key={n}>
-                <div
-                  className="relative aspect-[4/5] sm:aspect-[3/4] rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 text-center text-xs text-neutral-500 font-mono"
-                >
-                  <span>// ADD CLIENT PHOTOS</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        )}
+        {/* Photos Grid */}
+        <StaggerContainer className="grid grid-cols-2 md:grid-cols-3 gap-[8px] md:gap-[16px]">
+          {PHOTOSHOOT_IMAGES.map((photo, idx) => (
+            <StaggerItem key={photo.src}>
+              <button
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View photoshoot ${idx + 1} of ${PHOTOSHOOT_IMAGES.length}`}
+                className="group relative block w-full aspect-[3/4] overflow-hidden rounded-[8px] bg-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b3122e] cursor-pointer"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{ objectPosition: photo.objectPosition }}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </button>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
 
+        {/* Bottom CTA */}
+        <div className="py-[64px] flex justify-center">
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-btn inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm shadow-xl transition-colors duration-300"
+          >
+            BOOK A SHOOT
+          </a>
+        </div>
       </div>
+
+      {/* Lightbox */}
+      {activeIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photoshoot lightbox"
+          onClick={closeLightbox}
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={closeLightbox}
+            aria-label="Close lightbox"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              showPrev();
+            }}
+            aria-label="Previous photo"
+            className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl max-h-[85vh] flex items-center justify-center"
+          >
+            <img
+              src={PHOTOSHOOT_IMAGES[activeIndex].src}
+              alt={PHOTOSHOOT_IMAGES[activeIndex].alt}
+              className="max-w-full max-h-[85vh] object-contain rounded-[8px]"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              showNext();
+            }}
+            aria-label="Next photo"
+            className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+      )}
     </section>
   );
 };

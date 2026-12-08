@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "lenis/dist/lenis.css";
 
 @tailwind base;
@@ -180,14 +180,26 @@ button.cta-btn {
 
 /* About Statement Editorial Styling */
 .about-statement {
-  font-family: Georgia, "Times New Roman", serif !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400;
   text-transform: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-word {
-    opacity: 1 !important;
+/* Marquee CSS Transform Loop */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
   }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 40s linear infinite;
 }
 
 /* Scroll Velocity Ticker Styling */
@@ -374,6 +386,10 @@ button.cta-btn {
   .hero-starlight-sheen {
     display: none !important;
     animation: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

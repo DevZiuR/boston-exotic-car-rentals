@@ -191,13 +191,19 @@ const CarDetail = () => {
 
                         {/* Description */}
                         <div>
-                            <h2 className="text-2xl font-extrabold text-white mb-4 border-b border-white/10 pb-3">About This Vehicle</h2>
+                            <h2 className="text-2xl font-normal text-white mb-4 border-b border-white/10 pb-3">
+                                <span className="font-heading uppercase">ABOUT THIS{" "}</span>
+                                <span className="about-statement italic lowercase text-[28px]">vehicle.</span>
+                            </h2>
                             <p className="text-zinc-300 text-lg leading-relaxed">{car.description}</p>
                         </div>
 
                         {/* Specs */}
                         <div>
-                            <h2 className="text-2xl font-extrabold text-white mb-6 border-b border-white/10 pb-3">Specifications</h2>
+                            <h2 className="text-2xl font-normal text-white mb-6 border-b border-white/10 pb-3">
+                                <span className="font-heading uppercase">VEHICLE{" "}</span>
+                                <span className="about-statement italic lowercase text-[28px]">specifications.</span>
+                            </h2>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 {car.specs.map(s => (
                                     <div key={s.label} className="bg-white/5 border border-white/10 p-4 rounded-sm">
@@ -210,7 +216,10 @@ const CarDetail = () => {
 
                         {/* Features */}
                         <div>
-                            <h2 className="text-2xl font-extrabold text-white mb-6 border-b border-white/10 pb-3">What's Included</h2>
+                            <h2 className="text-2xl font-normal text-white mb-6 border-b border-white/10 pb-3">
+                                <span className="font-heading uppercase">WHAT&apos;S{" "}</span>
+                                <span className="about-statement italic lowercase text-[28px]">included.</span>
+                            </h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {car.features.map(f => (
                                     <div key={f} className="flex items-center gap-3 text-zinc-300">
@@ -511,7 +520,10 @@ const CarDetail = () => {
                 {related.length > 0 && (
                     <div className="mt-20">
                         <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-3xl font-extrabold text-white">More in {car.location}</h2>
+                            <h2 className="text-3xl font-normal text-white">
+                                <span className="font-heading uppercase">MORE IN{" "}</span>
+                                <span className="about-statement italic text-[34px]">{car.location}.</span>
+                            </h2>
                             <button onClick={() => navigate("/fleet")} className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">
                                 View All <ChevronRight className="w-4 h-4" />
                             </button>
