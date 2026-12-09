@@ -79,7 +79,7 @@ const Photoshoots = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Heading */}
-        <RevealOnScroll isHeading>
+        <RevealOnScroll delay={0} yOffset={20}>
           <div className="text-center mb-[48px]">
             <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
               <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
@@ -93,9 +93,9 @@ const Photoshoots = () => {
         </RevealOnScroll>
 
         {/* Photos Grid */}
-        <StaggerContainer className="grid grid-cols-2 md:grid-cols-3 gap-[8px] md:gap-[16px]">
+        <StaggerContainer staggerDelay={0.08} className="grid grid-cols-2 md:grid-cols-3 gap-[8px] md:gap-[16px]">
           {PHOTOSHOOT_IMAGES.map((photo, idx) => (
-            <StaggerItem key={photo.src}>
+            <StaggerItem key={photo.src} yOffset={20}>
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
@@ -115,7 +115,7 @@ const Photoshoots = () => {
         </StaggerContainer>
 
         {/* Bottom CTA */}
-        <div className="py-[64px] flex justify-center">
+        <RevealOnScroll delay={0.1} yOffset={20} className="py-[64px] flex justify-center">
           <a
             href={BOOKING_URL}
             target="_blank"
@@ -124,7 +124,7 @@ const Photoshoots = () => {
           >
             BOOK A SHOOT
           </a>
-        </div>
+        </RevealOnScroll>
       </div>
 
       {/* Lightbox */}

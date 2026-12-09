@@ -1,4 +1,5 @@
 import React from "react";
+import RevealOnScroll from "./RevealOnScroll";
 
 interface MarqueeItem {
   text: string;
@@ -42,19 +43,21 @@ const MarqueeSequence = ({ hidden = false }: { hidden?: boolean }) => (
 
 const EmergencyCall = () => {
   return (
-    <section
-      aria-label="Smoove Luxury Transportation service areas"
-      className="relative bg-[#07070a] border-t border-b border-white/[0.12] py-[28px] overflow-hidden"
-    >
-      <div className="marquee-track">
-        {/* Half 1: primary accessible sequence + visual repeat for wide screens */}
-        <MarqueeSequence />
-        <MarqueeSequence hidden />
-        {/* Half 2: duplicated for seamless -50% CSS transform loop */}
-        <MarqueeSequence hidden />
-        <MarqueeSequence hidden />
-      </div>
-    </section>
+    <RevealOnScroll delay={0} yOffset={20}>
+      <section
+        aria-label="Smoove Luxury Transportation service areas"
+        className="relative bg-[#07070a] border-t border-b border-white/[0.12] py-[28px] overflow-hidden"
+      >
+        <div className="marquee-track">
+          {/* Half 1: primary accessible sequence + visual repeat for wide screens */}
+          <MarqueeSequence />
+          <MarqueeSequence hidden />
+          {/* Half 2: duplicated for seamless -50% CSS transform loop */}
+          <MarqueeSequence hidden />
+          <MarqueeSequence hidden />
+        </div>
+      </section>
+    </RevealOnScroll>
   );
 };
 

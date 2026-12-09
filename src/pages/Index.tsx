@@ -4,7 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MobileCTA from "@/components/MobileCTA";
-import RevealOnScroll from "@/components/RevealOnScroll";
 import About from "@/components/About";
 import Gallery from "@/components/Gallery";
 import Policies from "@/components/Policies";
@@ -74,36 +73,16 @@ const Index = () => {
         id="curtain-overlay"
         className="relative z-[2] bg-[#07070a] text-white shadow-[0_-25px_60px_rgba(0,0,0,0.9)]"
       >
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <About />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Gallery />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Policies />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Photoshoots />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <EmergencyCall />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Reviews />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Contact />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <FAQ />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <PreFooterCTA />
-        </RevealOnScroll>
-        <RevealOnScroll animation="fade-in" viewportMargin="0px 0px -15% 0px">
-          <Footer />
-        </RevealOnScroll>
+        <About />
+        <Gallery />
+        <Policies />
+        <Photoshoots />
+        <EmergencyCall />
+        <Reviews />
+        <Contact />
+        <FAQ />
+        <PreFooterCTA />
+        <Footer />
       </main>
 
       <MobileCTA />

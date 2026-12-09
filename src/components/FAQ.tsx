@@ -48,12 +48,14 @@ const FAQ = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
 
                     {/* Left Column: Heading */}
-                    <div className="lg:col-span-4">
-                        <RevealOnScroll isHeading className="space-y-6">
+                    <div className="lg:col-span-4 space-y-6">
+                        <RevealOnScroll delay={0} yOffset={20}>
                             <span className="text-xs font-bold tracking-[0.2em] text-[#b3122e] font-mono uppercase block">
                                 FAQ
                             </span>
+                        </RevealOnScroll>
 
+                        <RevealOnScroll delay={0.08} yOffset={24}>
                             <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
                                 <span className="block font-heading uppercase text-5xl md:text-6xl">
                                     FREQUENTLY
@@ -67,10 +69,10 @@ const FAQ = () => {
 
                     {/* Right Column: Accordion with Luxury Sequential Stagger */}
                     <div className="lg:col-span-8">
-                        <StaggerContainer staggerDelay={0.07} className="w-full">
+                        <StaggerContainer staggerDelay={0.08} className="w-full">
                             <Accordion type="single" collapsible className="w-full">
                                 {faqs.map((faq, index) => (
-                                    <StaggerItem key={index} className="mb-3">
+                                    <StaggerItem key={index} yOffset={16} className="mb-3">
                                         <AccordionItem
                                             value={`item-${index}`}
                                             className="border border-white/10 shadow-none bg-[#161616] rounded-xl overflow-hidden"

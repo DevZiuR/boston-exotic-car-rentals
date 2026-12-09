@@ -3,6 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { cars } from "@/data/fleet";
 import { BOOKING_URL } from "./Header";
 import { Button } from "./ui/button";
+import RevealOnScroll from "./RevealOnScroll";
 
 const CITIES = ["Tri-State", "Atlanta", "Miami"] as const;
 const SERVICES = [
@@ -164,30 +165,35 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[40fr_60fr] gap-12 lg:gap-[96px] items-center">
           {/* Left Column */}
           <div>
-            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-              <span className="block font-heading uppercase text-5xl sm:text-6xl lg:text-[60px]">
-                RESERVE YOUR
-              </span>
-              <span className="block about-statement italic lowercase text-[56px] sm:text-[68px] lg:text-[72px] leading-[0.95] mt-1">
-                ride.
-              </span>
-            </h2>
-            <p className="mt-5 font-sans text-base sm:text-lg text-zinc-400 leading-relaxed max-w-md">
-              Tell us when and where. For instant booking,{" "}
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 hover:text-[#b3122e] transition-colors"
-              >
-                book online
-              </a>
-              .
-            </p>
+            <RevealOnScroll delay={0} yOffset={20}>
+              <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
+                <span className="block font-heading uppercase text-5xl sm:text-6xl lg:text-[60px]">
+                  RESERVE YOUR
+                </span>
+                <span className="block about-statement italic lowercase text-[56px] sm:text-[68px] lg:text-[72px] leading-[0.95] mt-1">
+                  ride.
+                </span>
+              </h2>
+            </RevealOnScroll>
+            <RevealOnScroll delay={0.08} yOffset={24}>
+              <p className="mt-5 font-sans text-base sm:text-lg text-zinc-400 leading-relaxed max-w-md">
+                Tell us when and where. For instant booking,{" "}
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline underline-offset-4 hover:text-[#b3122e] transition-colors"
+                >
+                  book online
+                </a>
+                .
+              </p>
+            </RevealOnScroll>
           </div>
 
           {/* Right Column: Form */}
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <RevealOnScroll delay={0.08} yOffset={24}>
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {/* Name */}
             <div>
               <label htmlFor="contact-name" className={labelClass}>
@@ -375,7 +381,8 @@ const Contact = () => {
                 {isSubmitting ? "Sending..." : "REQUEST MY RIDE"}
               </Button>
             </div>
-          </form>
+            </form>
+          </RevealOnScroll>
         </div>
       </div>
     </section>

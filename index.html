@@ -42,6 +42,34 @@
     href="/images/logo.png" />
   <link rel="apple-touch-icon"
     href="/images/logo.png" />
+  <link rel="preload" as="image" href="/images/logo-transparent.png" />
+
+  <script>
+    (function () {
+      try {
+        var reduced =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          document.documentElement.classList.add("preloader-pending");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html.preloader-pending body {
+      overflow: hidden;
+    }
+    html.preloader-pending #root {
+      opacity: 0;
+      animation: smooveRootFallback 0.01s linear 4s forwards;
+    }
+    @keyframes smooveRootFallback {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 
 <body>

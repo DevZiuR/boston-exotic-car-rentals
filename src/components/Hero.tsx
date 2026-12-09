@@ -1,12 +1,44 @@
-import React, { forwardRef, useEffect, useRef } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import RevealOnScroll from "./RevealOnScroll";
 
 const BOOKING_URL = "https://smooveluxurybooking.as.me/schedule/b24e2156";
+
+const getInitialHeroVisible = (): boolean => {
+  if (typeof window === "undefined") return true;
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  } catch {
+    return true;
+  }
+  return false;
+};
 
 const Hero = forwardRef<HTMLElement>((_props, ref) => {
   const navigate = useNavigate();
   const bgRef = useRef<HTMLDivElement>(null);
+  const [heroVisible, setHeroVisible] = useState<boolean>(() => getInitialHeroVisible());
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    if (mq.matches) {
+      setHeroVisible(true);
+      return;
+    }
+
+    if (heroVisible) return;
+
+    const onLift = () => setHeroVisible(true);
+    window.addEventListener("smoove:curtain-lift", onLift);
+    const safetyTimer = window.setTimeout(() => setHeroVisible(true), 2800);
+
+    return () => {
+      window.removeEventListener("smoove:curtain-lift", onLift);
+      window.clearTimeout(safetyTimer);
+    };
+  }, [heroVisible]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -103,7 +135,19 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
 
       {/* Main Content */}
       <div className="relative z-10 w-full px-5 sm:px-8 md:px-0 md:pl-[96px] md:max-w-[calc(660px+96px)] text-left flex flex-col items-start">
-        <RevealOnScroll isHeading className="flex flex-col items-start w-full">
+        <div
+          className="flex flex-col items-start w-full"
+          style={{
+            opacity: heroVisible ? 1 : 0,
+            transform: heroVisible
+              ? "translate3d(0, 0, 0)"
+              : "translate3d(0, 22px, 0)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms",
+            willChange: "opacity, transform",
+          }}
+        >
           <h1 className="text-white mb-5 md:mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] text-left">
             <span className="block font-heading text-white uppercase text-[48px] sm:text-[56px] md:text-[72px] lg:text-[84px] leading-[1.0] tracking-[-0.02em]">
               ARRIVE UNDER
@@ -117,12 +161,22 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
             Chauffeured Escalades, Maybachs and Rolls-Royces, booked by the hour
             in the Tri-State, Atlanta and Miami.
           </p>
-        </RevealOnScroll>
+        </div>
 
         {/* Action Buttons */}
-        <RevealOnScroll
-          delay={350}
+        <div
+          id="hero-actions"
           className="relative z-10 mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4 w-full sm:w-auto"
+          style={{
+            opacity: heroVisible ? 1 : 0,
+            transform: heroVisible
+              ? "translate3d(0, 0, 0)"
+              : "translate3d(0, 22px, 0)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 220ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 220ms",
+            willChange: "opacity, transform",
+          }}
         >
           <button
             onClick={() =>
@@ -140,7 +194,7 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
           >
             View the Fleet
           </button>
-        </RevealOnScroll>
+        </div>
       </div>
     </section>
   );

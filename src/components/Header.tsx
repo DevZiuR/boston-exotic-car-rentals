@@ -65,13 +65,14 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open & notify listeners (e.g. MobileCTA)
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
+    window.dispatchEvent(new CustomEvent("smoove:mobile-menu", { detail: isOpen }));
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -159,13 +160,13 @@ const Header = () => {
 
           {/* Logo Section */}
           <div
-            className="flex items-center px-2 sm:px-4 cursor-pointer"
+            className="flex items-center px-2 sm:px-4 cursor-pointer bg-transparent"
             onClick={() => handleNavClick({ name: "Home", id: "home" })}
           >
             <img
-              src="/images/logo.png"
+              src="/images/logo-transparent.png"
               alt="Smoove Luxury Transportation"
-              className="h-16 w-auto object-contain transition-all duration-300"
+              className="h-16 w-auto object-contain bg-transparent transition-all duration-300"
             />
           </div>
 
@@ -306,9 +307,9 @@ const Header = () => {
         {/* Close bar at top — matches 88px header height */}
         <div className="bg-black border-b border-white/10 flex items-center justify-between px-6 h-[88px] flex-shrink-0">
           <img
-            src="/images/logo.png"
+            src="/images/logo-transparent.png"
             alt="Smoove Luxury Transportation"
-            className="h-16 w-auto object-contain"
+            className="h-16 w-auto object-contain bg-transparent"
           />
           <button
             onClick={() => setIsOpen(false)}

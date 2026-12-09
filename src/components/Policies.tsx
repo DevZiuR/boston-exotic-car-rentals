@@ -1,4 +1,4 @@
-import { RevealOnScroll } from "./RevealOnScroll";
+import { RevealOnScroll, StaggerContainer, StaggerItem } from "./RevealOnScroll";
 import { BOOKING_URL } from "./Header";
 
 interface PolicyRow {
@@ -63,7 +63,7 @@ const Policies = () => {
     >
       <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <RevealOnScroll isHeading>
+        <RevealOnScroll delay={0} yOffset={20}>
           <h2 className="text-white leading-[1.0] tracking-[-0.02em] mb-12 md:mb-16">
             <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
               BEFORE YOU{" "}
@@ -75,10 +75,11 @@ const Policies = () => {
         </RevealOnScroll>
 
         {/* Stacked Rows */}
-        <div className="border-t border-white/[0.12]">
+        <StaggerContainer staggerDelay={0.08} className="border-t border-white/[0.12]">
           {POLICY_ROWS.map((row) => (
-            <div
+            <StaggerItem
               key={row.id}
+              yOffset={20}
               className="flex flex-col md:flex-row md:items-center gap-3 md:gap-10 py-8 border-b border-white/[0.12]"
             >
               <div className="md:w-[220px] flex-shrink-0">
@@ -95,12 +96,12 @@ const Policies = () => {
                   {row.body}
                 </p>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* End CTA */}
-        <div className="mt-12 md:mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <RevealOnScroll delay={0.1} yOffset={20} className="mt-12 md:mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <p className="text-sm sm:text-base text-zinc-400 font-sans">
             Custom route or corporate booking?{" "}
             <a
@@ -120,7 +121,7 @@ const Policies = () => {
           >
             BOOK NOW
           </a>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

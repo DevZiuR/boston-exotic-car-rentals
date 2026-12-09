@@ -41,7 +41,7 @@ const Reviews = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading & Carousel Arrows */}
-        <RevealOnScroll isHeading>
+        <RevealOnScroll delay={0} yOffset={20}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-16">
             <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
               <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
@@ -74,31 +74,33 @@ const Reviews = () => {
         </RevealOnScroll>
 
         {/* Carousel */}
-        <div
-          className="overflow-hidden cursor-grab active:cursor-grabbing"
-          ref={emblaRef}
-        >
-          <div className="flex -ml-4 md:-ml-6 items-start">
-            {REVIEW_IMAGES.map((imgSrc, idx) => (
-              <div
-                key={imgSrc}
-                className="flex-[0_0_80%] sm:flex-[0_0_48%] md:flex-[0_0_32%] lg:flex-[0_0_24%] pl-4 md:pl-6"
-              >
-                <div className="rounded-[12px] overflow-hidden bg-neutral-950 border border-white/[0.12] hover:border-white/30 transition-colors duration-300">
-                  <img
-                    src={imgSrc}
-                    alt={`Client review ${idx + 1}`}
-                    loading="lazy"
-                    className="w-full h-auto block"
-                  />
+        <RevealOnScroll delay={0.08} yOffset={24}>
+          <div
+            className="overflow-hidden cursor-grab active:cursor-grabbing"
+            ref={emblaRef}
+          >
+            <div className="flex -ml-4 md:-ml-6 items-start">
+              {REVIEW_IMAGES.map((imgSrc, idx) => (
+                <div
+                  key={imgSrc}
+                  className="flex-[0_0_80%] sm:flex-[0_0_48%] md:flex-[0_0_32%] lg:flex-[0_0_24%] pl-4 md:pl-6"
+                >
+                  <div className="rounded-[12px] overflow-hidden bg-neutral-950 border border-white/[0.12] hover:border-white/30 transition-colors duration-300">
+                    <img
+                      src={imgSrc}
+                      alt={`Client review ${idx + 1}`}
+                      loading="lazy"
+                      className="w-full h-auto block"
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </RevealOnScroll>
 
         {/* Instagram Button */}
-        <div className="mt-12 md:mt-16 text-center">
+        <RevealOnScroll delay={0.12} yOffset={20} className="mt-12 md:mt-16 text-center">
           <a
             href="https://instagram.com/smooveluxurytransportation"
             target="_blank"
@@ -108,7 +110,7 @@ const Reviews = () => {
             <Instagram className="w-3.5 h-3.5 text-[#b3122e]" />
             Follow us on Instagram
           </a>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

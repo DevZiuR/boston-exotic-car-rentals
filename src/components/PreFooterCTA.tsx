@@ -36,7 +36,7 @@ const PreFooterCTA = () => {
 
           {/* Content: Below image on mobile, left-aligned on desktop */}
           <div className="relative md:absolute md:inset-0 flex flex-col items-start justify-center text-left p-6 sm:p-10 md:pl-14 lg:pl-20 md:max-w-[600px]">
-            <RevealOnScroll isHeading className="flex flex-col items-start">
+            <RevealOnScroll delay={0} yOffset={20}>
               <h2 className="text-white mb-6 sm:mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] text-left">
                 <span className="block font-heading text-white uppercase text-[40px] sm:text-[52px] md:text-[60px] lg:text-[72px] leading-[1.0] tracking-[-0.02em]">
                   YOUR RIDE,
@@ -45,7 +45,9 @@ const PreFooterCTA = () => {
                   under the stars.
                 </span>
               </h2>
+            </RevealOnScroll>
 
+            <RevealOnScroll delay={0.08} yOffset={24}>
               <a
                 href={BOOKING_URL}
                 target="_blank"

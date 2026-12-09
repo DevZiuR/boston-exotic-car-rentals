@@ -82,7 +82,7 @@ const Gallery = () => {
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
 
         {/* Centered Section Header */}
-        <RevealOnScroll isHeading>
+        <RevealOnScroll delay={0} yOffset={20}>
           <div className="text-center mb-10 sm:mb-12">
             <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
               <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
@@ -96,7 +96,7 @@ const Gallery = () => {
         </RevealOnScroll>
 
         {/* Centered Filter Tabs */}
-        <RevealOnScroll delay={80} className="overflow-hidden">
+        <RevealOnScroll delay={0.08} yOffset={24} className="overflow-hidden">
           <div className="flex items-center justify-center gap-6 sm:gap-10 overflow-x-auto pb-3 mb-10 scrollbar-none border-b border-white/10">
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.key;
@@ -120,9 +120,9 @@ const Gallery = () => {
         </RevealOnScroll>
 
         {/* Vehicle Cards Grid (Up to 6 per filter) */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredFleet.map((car) => (
-            <StaggerItem key={car.id} className="h-full">
+            <StaggerItem key={car.id} yOffset={20} className="h-full">
               <button
                 type="button"
                 onClick={() => handleCarAction(car)}
@@ -188,7 +188,7 @@ const Gallery = () => {
         </StaggerContainer>
 
         {/* Below the Grid: Centered Outline Button */}
-        <div className="mt-12 flex justify-center">
+        <RevealOnScroll delay={0.1} yOffset={20} className="mt-12 flex justify-center">
           <button
             type="button"
             onClick={() => navigate("/fleet")}
@@ -196,7 +196,7 @@ const Gallery = () => {
           >
             VIEW THE FULL FLEET
           </button>
-        </div>
+        </RevealOnScroll>
 
       </div>
     </section>

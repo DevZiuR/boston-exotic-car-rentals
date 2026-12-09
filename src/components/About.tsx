@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BOOKING_URL } from "./Header";
+import RevealOnScroll from "./RevealOnScroll";
 
 interface PhotoPillProps {
   src: string;
@@ -69,58 +70,64 @@ const About = () => {
     >
       <div className="w-full max-w-[94vw] mx-auto flex flex-col items-center text-center">
         {/* Editorial Headline with Inline Photo Windows */}
-        <h2
-          className="about-statement w-full mx-auto text-center font-normal text-white select-text text-[clamp(3.5rem,14vw,4.5rem)] md:text-[clamp(2.5rem,min(11vw,15.5vh),11rem)]"
-          style={{
-            lineHeight: 0.95,
-          }}
-        >
-          We built{" "}
-          <PhotoPill
-            src="/about/grille.webp"
-            alt="Luxury vehicle front grille"
-            index={0}
-            reducedMotion={reducedMotion}
-            brighten="grille"
-          />{" "}
-          Smoove
-          <br className="hidden md:block" />{" "}
-          around{" "}
-          <PhotoPill
-            src="/about/starlight.webp"
-            alt="Starlight galaxy headliner"
-            index={1}
-            reducedMotion={reducedMotion}
-            brighten="starlight"
-          />
-          <br className="hidden md:block" />{" "}
-          <em className="italic">the arrival.</em>{" "}
-          <PhotoPill
-            src="/about/door.webp"
-            alt="Chauffeur opening luxury coach door"
-            index={2}
-            reducedMotion={reducedMotion}
-          />
-        </h2>
+        <RevealOnScroll delay={0} yOffset={20} className="w-full">
+          <h2
+            className="about-statement w-full mx-auto text-center font-normal text-white select-text text-[clamp(3.5rem,14vw,4.5rem)] md:text-[clamp(2.5rem,min(11vw,15.5vh),11rem)]"
+            style={{
+              lineHeight: 0.95,
+            }}
+          >
+            We built{" "}
+            <PhotoPill
+              src="/about/grille.webp"
+              alt="Luxury vehicle front grille"
+              index={0}
+              reducedMotion={reducedMotion}
+              brighten="grille"
+            />{" "}
+            Smoove
+            <br className="hidden md:block" />{" "}
+            around{" "}
+            <PhotoPill
+              src="/about/starlight.webp"
+              alt="Starlight galaxy headliner"
+              index={1}
+              reducedMotion={reducedMotion}
+              brighten="starlight"
+            />
+            <br className="hidden md:block" />{" "}
+            <em className="italic">the arrival.</em>{" "}
+            <PhotoPill
+              src="/about/door.webp"
+              alt="Chauffeur opening luxury coach door"
+              index={2}
+              reducedMotion={reducedMotion}
+            />
+          </h2>
+        </RevealOnScroll>
 
         {/* Supporting Line */}
-        <p
-          className="mt-[48px] font-sans text-sm sm:text-base text-white/75 leading-relaxed tracking-wide max-w-[640px] mx-auto text-center"
-          style={{ textWrap: "balance" }}
-        >
-          Professional chauffeurs in Escalades, Maybachs, Rolls-Royces and
-          Sprinters, for airport transfers, nights out, events and photoshoots.
-        </p>
+        <RevealOnScroll delay={0.08} yOffset={24}>
+          <p
+            className="mt-[48px] font-sans text-sm sm:text-base text-white/75 leading-relaxed tracking-wide max-w-[640px] mx-auto text-center"
+            style={{ textWrap: "balance" }}
+          >
+            Professional chauffeurs in Escalades, Maybachs, Rolls-Royces and
+            Sprinters, for airport transfers, nights out, events and photoshoots.
+          </p>
+        </RevealOnScroll>
 
         {/* CTA Button */}
-        <a
-          href={BOOKING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-[32px] cta-btn inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm shadow-xl transition-colors duration-300"
-        >
-          BOOK NOW
-        </a>
+        <RevealOnScroll delay={0.16} yOffset={20}>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-[32px] cta-btn inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm shadow-xl transition-colors duration-300"
+          >
+            BOOK NOW
+          </a>
+        </RevealOnScroll>
       </div>
     </section>
   );
