@@ -158,8 +158,9 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
           </h1>
 
           <p className="text-sm sm:text-base md:text-xl text-white/90 font-sans max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] tracking-wide">
-            Chauffeured Escalades, Maybachs and Rolls-Royces, booked by the hour
-            in the Tri-State, Atlanta and Miami.
+            Nationwide luxury chauffeur service across all 50 states — Escalades,
+            Maybachs, Rolls-Royces and Sprinters, featured in the Tri-State,
+            Atlanta and Miami.
           </p>
         </div>
 

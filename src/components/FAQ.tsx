@@ -17,7 +17,7 @@ const faqs = [
     },
     {
         question: "Where do you operate?",
-        answer: "Tri-State (NYC, NJ, PA, CT), Atlanta and Miami. Photoshoots are available in all 50 states."
+        answer: "We provide nationwide service across all 50 states, with featured cities in the Tri-State (NYC, NJ, PA, CT), Atlanta and Miami. International service is also available on request."
     },
     {
         question: "How many passengers can each vehicle take?",

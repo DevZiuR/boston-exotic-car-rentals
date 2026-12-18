@@ -1,14 +1,15 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { cars } from "@/data/fleet";
 import { BOOKING_URL } from "./Header";
 import { Button } from "./ui/button";
 import RevealOnScroll from "./RevealOnScroll";
 
-const CITIES = ["Tri-State", "Atlanta", "Miami"] as const;
+const CITIES = ["Tri-State", "Atlanta", "Miami", "Other City"] as const;
 const SERVICES = [
   "Chauffeur Service",
   "Airport Transfer",
+  "Private jet",
   "Photoshoot / Content",
   "Special Event / Birthday",
 ] as const;
@@ -20,6 +21,7 @@ interface FormState {
   date: string;
   hours: string;
   city: string;
+  customCity: string;
   service: string;
   vehicle: string;
   message: string;
@@ -34,6 +36,7 @@ const INITIAL_STATE: FormState = {
   date: "",
   hours: "",
   city: "",
+  customCity: "",
   service: SERVICES[0],
   vehicle: "Not sure yet",
   message: "",
@@ -57,6 +60,25 @@ const Contact = () => {
   }, []);
 
   const todayStr = useMemo(() => new Date().toISOString().split("T")[0], []);
+
+  useEffect(() => {
+    const handlePrefill = (event: Event) => {
+      const detail = (event as CustomEvent<{ service?: string; city?: string; customCity?: string }>).detail;
+      if (!detail) return;
+      setIsSuccess(false);
+      setFormState((prev) => ({
+        ...prev,
+        ...(detail.service && SERVICES.includes(detail.service as (typeof SERVICES)[number])
+          ? { service: detail.service }
+          : {}),
+        ...(detail.city ? { city: detail.city } : {}),
+        ...(detail.customCity !== undefined ? { customCity: detail.customCity } : {}),
+      }));
+    };
+
+    window.addEventListener("smoove:prefill-contact", handlePrefill);
+    return () => window.removeEventListener("smoove:prefill-contact", handlePrefill);
+  }, []);
 
   const handleInputChange = (field: keyof FormState, value: string) => {
     setFormState((prev) => ({ ...prev, [field]: value }));
@@ -83,7 +105,11 @@ const Contact = () => {
     if (!formState.hours || Number.isNaN(hoursNum) || hoursNum < 1) {
       nextErrors.hours = "Enter at least 1 hour.";
     }
-    if (!formState.city) nextErrors.city = "Please select a city.";
+    if (!formState.city) {
+      nextErrors.city = "Please select a city.";
+    } else if (formState.city === "Other City" && !formState.customCity.trim()) {
+      nextErrors.customCity = "Please enter your city and state.";
+    }
     return nextErrors;
   };
 
@@ -102,7 +128,7 @@ const Contact = () => {
       email: formState.email.trim(),
       date: formState.date,
       hours: formState.hours,
-      city: formState.city,
+      city: formState.city === "Other City" ? formState.customCity.trim() : formState.city,
       service: formState.service,
       vehicle: formState.vehicle,
       message: formState.message.trim(),
@@ -141,7 +167,8 @@ const Contact = () => {
           </h3>
           <p className="text-zinc-300 font-sans mb-8 text-base leading-relaxed">
             Thank you, {formState.name}. Our team will follow up shortly regarding your{" "}
-            {formState.hours}-hour {formState.service.toLowerCase()} in {formState.city} on{" "}
+            {formState.hours}-hour {formState.service.toLowerCase()} in{" "}
+            {formState.city === "Other City" ? formState.customCity.trim() : formState.city} on{" "}
             {formState.date} ({formState.vehicle}).
           </p>
           <Button
@@ -311,6 +338,23 @@ const Contact = () => {
                 })}
               </div>
               {errors.city && <p className={errorClass}>{errors.city}</p>}
+              {formState.city === "Other City" && (
+                <div className="mt-3">
+                  <label htmlFor="contact-custom-city" className={labelClass}>
+                    City &amp; State
+                  </label>
+                  <input
+                    id="contact-custom-city"
+                    type="text"
+                    required
+                    placeholder="e.g. Los Angeles, CA or Dallas, TX"
+                    className={inputClass}
+                    value={formState.customCity}
+                    onChange={(e) => handleInputChange("customCity", e.target.value)}
+                  />
+                  {errors.customCity && <p className={errorClass}>{errors.customCity}</p>}
+                </div>
+              )}
             </div>
 
             {/* Service | Preferred vehicle */}

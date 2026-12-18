@@ -6,6 +6,9 @@ import Hero from "@/components/Hero";
 import MobileCTA from "@/components/MobileCTA";
 import About from "@/components/About";
 import Gallery from "@/components/Gallery";
+import ServicesSection from "@/components/ServicesSection";
+import PrivateJet from "@/components/PrivateJet";
+import NationwideCoverage from "@/components/NationwideCoverage";
 import Policies from "@/components/Policies";
 import Photoshoots from "@/components/Photoshoots";
 import EmergencyCall from "@/components/EmergencyCall";
@@ -75,6 +78,9 @@ const Index = () => {
       >
         <About />
         <Gallery />
+        <ServicesSection />
+        <PrivateJet />
+        <NationwideCoverage />
         <Policies />
         <Photoshoots />
         <EmergencyCall />

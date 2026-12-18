@@ -1,21 +1,24 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { BOOKING_URL } from "./Header";
 import { RevealOnScroll, StaggerContainer, StaggerItem } from "./RevealOnScroll";
 
 const NAVIGATE_LINKS = [
-  { label: "Fleet", href: "#fleet" },
-  { label: "Photoshoots", href: "#photoshoots" },
-  { label: "Policies", href: "#policies" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Fleet", href: "#fleet", id: "fleet" },
+  { label: "Services", href: "#services", id: "services" },
+  { label: "Private Jet", href: "#private-jet", id: "private-jet" },
+  { label: "50 States", href: "#coverage", id: "coverage" },
+  { label: "Photoshoots", href: "#photoshoots", id: "photoshoots" },
+  { label: "Policies", href: "#policies", id: "policies" },
+  { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 const LOCATIONS = [
-  "New York",
-  "New Jersey",
-  "Connecticut",
-  "Pennsylvania",
+  "All 50 States",
+  "Tri-State",
   "Atlanta",
   "Miami",
+  "International",
 ];
 
 const SOCIAL_LINKS = [
@@ -25,6 +28,31 @@ const SOCIAL_LINKS = [
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const scrollToId = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const header = document.querySelector("header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 80;
+    if (window.lenis) {
+      window.lenis.scrollTo(el, { offset: -headerHeight, duration: 1.4 });
+    } else {
+      const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => scrollToId(id), 120);
+    } else {
+      scrollToId(id);
+    }
+  };
 
   const linkClass =
     "about-statement text-[clamp(40px,3.8vw,76px)] leading-[1.1] tracking-[-0.01em] font-normal text-white hover:italic hover:text-[#b3122e] transition-all duration-200 block whitespace-nowrap";
@@ -41,7 +69,11 @@ const Footer = () => {
             <ul className="space-y-1">
               {NAVIGATE_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className={linkClass}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                    className={linkClass}
+                  >
                     {item.label}
                   </a>
                 </li>

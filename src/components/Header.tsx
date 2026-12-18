@@ -41,6 +41,9 @@ const cities = [
 const navLinks = [
   /// { name: "Reserve Fleet", path: "/fleet", hasDropdown: true },
   { name: "Our Fleet", id: "fleet" },
+  { name: "Services", id: "services" },
+  { name: "Private Jet", id: "private-jet" },
+  { name: "50 States", id: "coverage" },
   { name: "PhotoShoots", id: "photoshoots" },
   { name: "Policies", id: "policies" },
   { name: "About", id: "about" },
@@ -171,8 +174,8 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex flex-1 justify-center items-center px-6">
-            <nav className="flex items-center gap-5">
+          <div className="hidden lg:flex flex-1 justify-center items-center px-3 xl:px-6">
+            <nav className="flex items-center gap-3.5 xl:gap-5">
               {navLinks.map((link) =>
                 link.hasDropdown ? (
                   /* Fleet dropdown trigger */
@@ -240,7 +243,7 @@ const Header = () => {
                   <button
                     key={link.name}
                     onClick={() => handleNavClick(link)}
-                    className="text-white hover:text-gray-300 font-bold font-onest text-sm tracking-wider uppercase transition-colors py-4 whitespace-nowrap"
+                    className="text-white hover:text-gray-300 font-bold font-onest text-xs xl:text-sm tracking-wider uppercase transition-colors py-4 whitespace-nowrap"
                   >
                     {link.name}
                   </button>
