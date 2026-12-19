@@ -34,13 +34,9 @@ const PrivateJet = () => {
                 <Plane className="w-3.5 h-3.5" />
                 Private Jet &amp; Airport Transfers
               </span>
-              <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-                <span className="block font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-                  PRIVATE JET
-                </span>
-                <span className="block about-statement italic lowercase text-[44px] sm:text-[56px] md:text-[68px] leading-[0.95] mt-1">
-                  transfers.
-                </span>
+              <h2 className="font-heading uppercase text-white leading-[1.0] tracking-[-0.02em] text-4xl sm:text-5xl md:text-6xl">
+                <span className="block">PRIVATE JET</span>
+                <span className="block mt-1">TRANSFERS.</span>
               </h2>
             </RevealOnScroll>
 
@@ -73,7 +69,7 @@ const PrivateJet = () => {
             <RevealOnScroll delay={0.1} yOffset={24}>
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#161616] border border-neutral-800">
                 <img
-                  src="/about/door.webp"
+                  src="/images/jet-section.png"
                   alt="Chauffeur opening luxury vehicle door for private jet transfer"
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -85,14 +81,6 @@ const PrivateJet = () => {
                       "linear-gradient(to top, rgba(7,7,10,0.65) 0%, rgba(7,7,10,0.08) 45%, rgba(7,7,10,0) 100%)",
                   }}
                 />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                  <span className="font-heading text-xs uppercase tracking-[0.18em] text-white/90">
-                    Private Aviation &amp; Airport Service
-                  </span>
-                  <span className="text-[11px] font-sans text-zinc-300">
-                    All 50 States
-                  </span>
-                </div>
               </div>
             </RevealOnScroll>
           </div>

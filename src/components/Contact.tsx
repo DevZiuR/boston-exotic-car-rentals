@@ -162,8 +162,8 @@ const Contact = () => {
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-8 h-8 text-green-400" />
           </div>
-          <h3 className="about-statement text-4xl sm:text-5xl font-normal text-white mb-4">
-            Request <em className="italic">received.</em>
+          <h3 className="font-heading uppercase text-4xl sm:text-5xl font-normal text-white mb-4">
+            REQUEST RECEIVED.
           </h3>
           <p className="text-zinc-300 font-sans mb-8 text-base leading-relaxed">
             Thank you, {formState.name}. Our team will follow up shortly regarding your{" "}
@@ -193,13 +193,9 @@ const Contact = () => {
           {/* Left Column */}
           <div>
             <RevealOnScroll delay={0} yOffset={20}>
-              <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-                <span className="block font-heading uppercase text-5xl sm:text-6xl lg:text-[60px]">
-                  RESERVE YOUR
-                </span>
-                <span className="block about-statement italic lowercase text-[56px] sm:text-[68px] lg:text-[72px] leading-[0.95] mt-1">
-                  ride.
-                </span>
+              <h2 className="font-heading uppercase text-white text-5xl sm:text-6xl lg:text-[60px] leading-[1.0] tracking-[-0.02em]">
+                <span className="block">RESERVE YOUR</span>
+                <span className="block mt-1">RIDE.</span>
               </h2>
             </RevealOnScroll>
             <RevealOnScroll delay={0.08} yOffset={24}>

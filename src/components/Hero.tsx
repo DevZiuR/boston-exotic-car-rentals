@@ -152,8 +152,8 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
             <span className="block font-heading text-white uppercase text-[48px] sm:text-[56px] md:text-[72px] lg:text-[84px] leading-[1.0] tracking-[-0.02em]">
               ARRIVE UNDER
             </span>
-            <span className="block about-statement italic lowercase text-white text-[53px] sm:text-[62px] md:text-[80px] lg:text-[92px] leading-[0.95] tracking-[-0.02em] mt-1">
-              the stars.
+            <span className="block font-heading text-white uppercase text-[48px] sm:text-[56px] md:text-[72px] lg:text-[84px] leading-[1.0] tracking-[-0.02em] mt-1">
+              THE STARS.
             </span>
           </h1>
 

@@ -81,13 +81,8 @@ const Photoshoots = () => {
         {/* Centered Heading */}
         <RevealOnScroll delay={0} yOffset={20}>
           <div className="text-center mb-[48px]">
-            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-              <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-                SHOOT THE{" "}
-              </span>
-              <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
-                night.
-              </span>
+            <h2 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+              SHOOT THE NIGHT.
             </h2>
           </div>
         </RevealOnScroll>

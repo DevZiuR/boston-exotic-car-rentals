@@ -64,13 +64,8 @@ const Policies = () => {
       <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <RevealOnScroll delay={0} yOffset={20}>
-          <h2 className="text-white leading-[1.0] tracking-[-0.02em] mb-12 md:mb-16">
-            <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-              BEFORE YOU{" "}
-            </span>
-            <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
-              ride.
-            </span>
+          <h2 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em] mb-12 md:mb-16">
+            BEFORE YOU RIDE.
           </h2>
         </RevealOnScroll>
 
@@ -83,7 +78,7 @@ const Policies = () => {
               className="flex flex-col md:flex-row md:items-center gap-3 md:gap-10 py-8 border-b border-white/[0.12]"
             >
               <div className="md:w-[220px] flex-shrink-0">
-                <span className="about-statement text-[72px] leading-none font-normal text-white block">
+                <span className="font-heading uppercase text-[56px] sm:text-[64px] leading-none font-normal text-white block">
                   {row.figure}
                 </span>
               </div>

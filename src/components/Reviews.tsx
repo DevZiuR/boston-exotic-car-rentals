@@ -43,13 +43,8 @@ const Reviews = () => {
         {/* Heading & Carousel Arrows */}
         <RevealOnScroll delay={0} yOffset={20}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-16">
-            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-              <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-                STRAIGHT FROM THE{" "}
-              </span>
-              <span className="about-statement italic text-[42px] sm:text-[54px] md:text-[66px]">
-                DMs.
-              </span>
+            <h2 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+              STRAIGHT FROM THE DMS.
             </h2>
 
             <div className="flex items-center gap-3">

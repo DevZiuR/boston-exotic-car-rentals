@@ -72,12 +72,12 @@ const About = () => {
         {/* Editorial Headline with Inline Photo Windows */}
         <RevealOnScroll delay={0} yOffset={20} className="w-full">
           <h2
-            className="about-statement w-full mx-auto text-center font-normal text-white select-text text-[clamp(3.5rem,14vw,4.5rem)] md:text-[clamp(2.5rem,min(11vw,15.5vh),11rem)]"
+            className="font-heading uppercase w-full mx-auto text-center font-normal text-white select-text text-[clamp(2.75rem,11vw,4rem)] md:text-[clamp(2.5rem,min(9vw,13vh),8.5rem)]"
             style={{
-              lineHeight: 0.95,
+              lineHeight: 1.02,
             }}
           >
-            We built{" "}
+            WE BUILT{" "}
             <PhotoPill
               src="/about/grille.webp"
               alt="Luxury vehicle front grille"
@@ -85,9 +85,9 @@ const About = () => {
               reducedMotion={reducedMotion}
               brighten="grille"
             />{" "}
-            Smoove
+            SMOOVE
             <br className="hidden md:block" />{" "}
-            around{" "}
+            AROUND{" "}
             <PhotoPill
               src="/about/starlight.webp"
               alt="Starlight galaxy headliner"
@@ -96,7 +96,7 @@ const About = () => {
               brighten="starlight"
             />
             <br className="hidden md:block" />{" "}
-            <em className="italic">the arrival.</em>{" "}
+            THE ARRIVAL.{" "}
             <PhotoPill
               src="/about/door.webp"
               alt="Chauffeur opening luxury coach door"

@@ -66,23 +66,9 @@ const NationwideCoverage = () => {
               <span className="text-xs font-bold tracking-[0.2em] text-[#b3122e] font-mono uppercase block mb-3">
                 Nationwide Coverage
               </span>
-              <h2 className="text-white leading-[0.98] tracking-[-0.02em]">
-                <span className="block">
-                  <span className="font-heading uppercase text-4xl sm:text-5xl xl:text-[54px]">
-                    SERVING ALL{" "}
-                  </span>
-                  <span className="about-statement italic lowercase text-[42px] sm:text-[54px] xl:text-[62px]">
-                    50 states
-                  </span>
-                </span>
-                <span className="block mt-1">
-                  <span className="font-heading uppercase text-4xl sm:text-5xl xl:text-[54px]">
-                    NATIONWIDE{" "}
-                  </span>
-                  <span className="about-statement italic lowercase text-[42px] sm:text-[54px] xl:text-[62px]">
-                    service.
-                  </span>
-                </span>
+              <h2 className="font-heading uppercase text-white leading-[1.0] tracking-[-0.02em] text-4xl sm:text-5xl xl:text-[54px]">
+                <span className="block">SERVING ALL 50 STATES</span>
+                <span className="block mt-1">NATIONWIDE SERVICE.</span>
               </h2>
             </RevealOnScroll>
           </div>

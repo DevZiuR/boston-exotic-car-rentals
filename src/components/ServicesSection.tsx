@@ -126,13 +126,8 @@ const ServicesSection = () => {
             <span className="text-xs font-bold tracking-[0.2em] text-[#b3122e] font-mono uppercase block mb-4">
               What We Offer
             </span>
-            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-              <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-                OUR{" "}
-              </span>
-              <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
-                services.
-              </span>
+            <h2 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+              OUR SERVICES.
             </h2>
           </div>
         </RevealOnScroll>

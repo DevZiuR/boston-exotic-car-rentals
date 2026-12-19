@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "lenis/dist/lenis.css";
 
 @tailwind base;
@@ -178,11 +178,12 @@ button.cta-btn {
   letter-spacing: 1.5px !important;
 }
 
-/* About Statement Editorial Styling */
+/* About Statement Editorial Styling (Fjalla One uppercase — serif removed for now) */
 .about-statement {
-  font-family: "Instrument Serif", Georgia, serif !important;
+  font-family: "Fjalla One", sans-serif !important;
   font-weight: 400;
-  text-transform: none !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
 }
 
 /* Marquee CSS Transform Loop */

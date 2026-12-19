@@ -88,9 +88,8 @@ const Fleet = () => {
                                 className={index > 0 ? "mt-12" : ""}
                                 ref={el => { cityRefs.current[city] = el; }}
                             >
-                                <h2 className="text-4xl font-normal mb-6 border-b border-white/10 pb-2 transition-colors text-white">
-                                    <span className="font-heading uppercase">{city}{" "}</span>
-                                    <span className="about-statement italic lowercase text-[44px]">inventory</span>
+                                <h2 className="font-heading uppercase text-4xl font-normal mb-6 border-b border-white/10 pb-2 transition-colors text-white">
+                                    <span>{city} INVENTORY</span>
                                     {selectedCity === city && (
                                         <span className="ml-3 text-sm font-semibold bg-[#b3122e] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider align-middle">Selected</span>
                                     )}

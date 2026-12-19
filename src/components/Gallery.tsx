@@ -84,13 +84,8 @@ const Gallery = () => {
         {/* Centered Section Header */}
         <RevealOnScroll delay={0} yOffset={20}>
           <div className="text-center mb-10 sm:mb-12">
-            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-              <span className="font-heading uppercase text-4xl sm:text-5xl md:text-6xl">
-                CHOOSE YOUR{" "}
-              </span>
-              <span className="about-statement italic lowercase text-[42px] sm:text-[54px] md:text-[66px]">
-                arrival.
-              </span>
+            <h2 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+              CHOOSE YOUR ARRIVAL.
             </h2>
           </div>
         </RevealOnScroll>

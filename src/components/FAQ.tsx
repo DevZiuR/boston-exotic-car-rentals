@@ -56,13 +56,9 @@ const FAQ = () => {
                         </RevealOnScroll>
 
                         <RevealOnScroll delay={0.08} yOffset={24}>
-                            <h2 className="text-white leading-[1.0] tracking-[-0.02em]">
-                                <span className="block font-heading uppercase text-5xl md:text-6xl">
-                                    FREQUENTLY
-                                </span>
-                                <span className="block about-statement italic lowercase text-[56px] md:text-[68px] leading-[0.95] mt-1">
-                                    asked.
-                                </span>
+                            <h2 className="font-heading uppercase text-white text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+                                <span className="block">FREQUENTLY</span>
+                                <span className="block mt-1">ASKED.</span>
                             </h2>
                         </RevealOnScroll>
                     </div>

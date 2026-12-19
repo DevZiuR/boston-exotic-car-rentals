@@ -55,7 +55,7 @@ const Footer = () => {
   };
 
   const linkClass =
-    "about-statement text-[clamp(40px,3.8vw,76px)] leading-[1.1] tracking-[-0.01em] font-normal text-white hover:italic hover:text-[#b3122e] transition-all duration-200 block whitespace-nowrap";
+    "font-heading uppercase text-[clamp(32px,3.2vw,60px)] leading-[1.12] tracking-[0.01em] font-normal text-white hover:text-[#b3122e] transition-all duration-200 block whitespace-nowrap";
   const headingClass =
     "font-heading text-xs font-normal tracking-[0.2em] text-[#b3122e] uppercase mb-5";
 

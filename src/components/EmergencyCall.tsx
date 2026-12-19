@@ -22,11 +22,7 @@ const MarqueeSequence = ({ hidden = false }: { hidden?: boolean }) => (
     {MARQUEE_ITEMS.map((item) => (
       <React.Fragment key={item.text}>
         <span
-          className={
-            item.serif
-              ? "about-statement italic text-white leading-none whitespace-nowrap text-[calc(clamp(28px,3vw,48px)*1.15)]"
-              : "font-heading uppercase text-white leading-none whitespace-nowrap text-[clamp(28px,3vw,48px)]"
-          }
+          className="font-heading uppercase text-white leading-none whitespace-nowrap text-[clamp(28px,3vw,48px)]"
         >
           {item.text}
         </span>
