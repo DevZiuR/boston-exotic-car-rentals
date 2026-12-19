@@ -371,6 +371,47 @@ button.cta-btn {
   }
 }
 
+/* Interactive US Map Route Flow & Hub Beacon Pulse */
+@keyframes mapArcFlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mapBeaconPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.map-arc-flow {
+  stroke-dasharray: 6 10;
+  animation: mapArcFlow 3.2s linear infinite;
+}
+
+.map-arc-flow-slow {
+  stroke-dasharray: 4 12;
+  animation: mapArcFlow 5.5s linear infinite;
+}
+
+.map-beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapBeaconPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 /* Accessibility: Respect prefers-reduced-motion (disable all of it) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -401,7 +442,10 @@ button.cta-btn {
     display: none !important;
     animation: none !important;
   }
-  .marquee-track {
+  .marquee-track,
+  .map-arc-flow,
+  .map-arc-flow-slow,
+  .map-beacon-ring {
     animation: none !important;
     transform: none !important;
   }
