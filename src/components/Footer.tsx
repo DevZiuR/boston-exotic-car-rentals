@@ -9,7 +9,8 @@ const NAVIGATE_LINKS = [
   { label: "50 States", href: "#coverage", id: "coverage" },
   { label: "Photoshoots", href: "#photoshoots", id: "photoshoots" },
   { label: "Policies", href: "#policies", id: "policies" },
-  { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "FAQs", href: "#faq", id: "faq" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 

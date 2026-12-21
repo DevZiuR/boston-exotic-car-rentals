@@ -217,210 +217,209 @@ const Contact = () => {
           {/* Right Column: Form */}
           <RevealOnScroll delay={0.08} yOffset={24}>
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            {/* Name */}
-            <div>
-              <label htmlFor="contact-name" className={labelClass}>
-                Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                autoComplete="name"
-                required
-                placeholder="John Smith"
-                className={inputClass}
-                value={formState.name}
-                onChange={(e) => handleInputChange("name", e.target.value)}
-              />
-              {errors.name && <p className={errorClass}>{errors.name}</p>}
-            </div>
-
-            {/* Phone | Email */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              {/* Name */}
               <div>
-                <label htmlFor="contact-phone" className={labelClass}>
-                  Phone
+                <label htmlFor="contact-name" className={labelClass}>
+                  Name
                 </label>
                 <input
-                  id="contact-phone"
-                  type="tel"
-                  autoComplete="tel"
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
                   required
-                  placeholder="(555) 000-0000"
+                  placeholder="John Smith"
                   className={inputClass}
-                  value={formState.phone}
-                  onChange={(e) => handleInputChange("phone", e.target.value)}
+                  value={formState.name}
+                  onChange={(e) => handleInputChange("name", e.target.value)}
                 />
-                {errors.phone && <p className={errorClass}>{errors.phone}</p>}
+                {errors.name && <p className={errorClass}>{errors.name}</p>}
               </div>
 
-              <div>
-                <label htmlFor="contact-email" className={labelClass}>
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  placeholder="john@gmail.com"
-                  className={inputClass}
-                  value={formState.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
-                />
-                {errors.email && <p className={errorClass}>{errors.email}</p>}
-              </div>
-            </div>
-
-            {/* Date | Hours needed */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <div>
-                <label htmlFor="contact-date" className={labelClass}>
-                  Date
-                </label>
-                <input
-                  id="contact-date"
-                  type="date"
-                  min={todayStr}
-                  required
-                  className={`${inputClass} [color-scheme:dark]`}
-                  value={formState.date}
-                  onChange={(e) => handleInputChange("date", e.target.value)}
-                />
-                {errors.date && <p className={errorClass}>{errors.date}</p>}
-              </div>
-
-              <div>
-                <label htmlFor="contact-hours" className={labelClass}>
-                  Hours needed
-                </label>
-                <input
-                  id="contact-hours"
-                  type="number"
-                  min={1}
-                  max={24}
-                  step={1}
-                  required
-                  placeholder="4"
-                  className={inputClass}
-                  value={formState.hours}
-                  onChange={(e) => handleInputChange("hours", e.target.value)}
-                />
-                {errors.hours && <p className={errorClass}>{errors.hours}</p>}
-              </div>
-            </div>
-
-            {/* City Pills (No Radio Circles, Unselected by Default) */}
-            <div className="pt-1">
-              <span className={labelClass}>City</span>
-              <div className="flex flex-wrap gap-2.5 mt-2" role="group" aria-label="City">
-                {CITIES.map((city) => {
-                  const isSelected = formState.city === city;
-                  return (
-                    <button
-                      key={city}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => handleInputChange("city", city)}
-                      className={`px-4 py-2.5 min-h-[42px] rounded-full border text-xs font-heading uppercase tracking-[0.16em] transition-colors ${
-                        isSelected
-                          ? "border-[#b3122e] text-white bg-white/[0.06]"
-                          : "border-white/15 text-zinc-300 bg-transparent hover:border-white/40 hover:text-white"
-                      }`}
-                    >
-                      {city}
-                    </button>
-                  );
-                })}
-              </div>
-              {errors.city && <p className={errorClass}>{errors.city}</p>}
-              {formState.city === "Other City" && (
-                <div className="mt-3">
-                  <label htmlFor="contact-custom-city" className={labelClass}>
-                    City &amp; State
+              {/* Phone | Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div>
+                  <label htmlFor="contact-phone" className={labelClass}>
+                    Phone
                   </label>
                   <input
-                    id="contact-custom-city"
-                    type="text"
+                    id="contact-phone"
+                    type="tel"
+                    autoComplete="tel"
                     required
-                    placeholder="e.g. Los Angeles, CA or Dallas, TX"
+                    placeholder="(555) 000-0000"
                     className={inputClass}
-                    value={formState.customCity}
-                    onChange={(e) => handleInputChange("customCity", e.target.value)}
+                    value={formState.phone}
+                    onChange={(e) => handleInputChange("phone", e.target.value)}
                   />
-                  {errors.customCity && <p className={errorClass}>{errors.customCity}</p>}
+                  {errors.phone && <p className={errorClass}>{errors.phone}</p>}
                 </div>
-              )}
-            </div>
 
-            {/* Service | Preferred vehicle */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <div>
-                <label htmlFor="contact-service" className={labelClass}>
-                  Service
-                </label>
-                <select
-                  id="contact-service"
-                  className={`${inputClass} cursor-pointer`}
-                  value={formState.service}
-                  onChange={(e) => handleInputChange("service", e.target.value)}
-                >
-                  {SERVICES.map((srv) => (
-                    <option key={srv} value={srv} className="bg-[#07070a] text-white">
-                      {srv}
-                    </option>
-                  ))}
-                </select>
+                <div>
+                  <label htmlFor="contact-email" className={labelClass}>
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    placeholder="john@gmail.com"
+                    className={inputClass}
+                    value={formState.email}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                  />
+                  {errors.email && <p className={errorClass}>{errors.email}</p>}
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="contact-vehicle" className={labelClass}>
-                  Preferred vehicle
-                </label>
-                <select
-                  id="contact-vehicle"
-                  className={`${inputClass} cursor-pointer`}
-                  value={formState.vehicle}
-                  onChange={(e) => handleInputChange("vehicle", e.target.value)}
-                >
-                  {vehicleOptions.map((vehicle) => (
-                    <option
-                      key={vehicle}
-                      value={vehicle}
-                      className="bg-[#07070a] text-white"
-                    >
-                      {vehicle}
-                    </option>
-                  ))}
-                </select>
+              {/* Date | Hours needed */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div>
+                  <label htmlFor="contact-date" className={labelClass}>
+                    Date
+                  </label>
+                  <input
+                    id="contact-date"
+                    type="date"
+                    min={todayStr}
+                    required
+                    className={`${inputClass} [color-scheme:dark]`}
+                    value={formState.date}
+                    onChange={(e) => handleInputChange("date", e.target.value)}
+                  />
+                  {errors.date && <p className={errorClass}>{errors.date}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-hours" className={labelClass}>
+                    Hours needed
+                  </label>
+                  <input
+                    id="contact-hours"
+                    type="number"
+                    min={1}
+                    max={24}
+                    step={1}
+                    required
+                    placeholder="4"
+                    className={inputClass}
+                    value={formState.hours}
+                    onChange={(e) => handleInputChange("hours", e.target.value)}
+                  />
+                  {errors.hours && <p className={errorClass}>{errors.hours}</p>}
+                </div>
               </div>
-            </div>
 
-            {/* Message (optional, 3 rows) */}
-            <div>
-              <label htmlFor="contact-message" className={labelClass}>
-                Message (optional)
-              </label>
-              <textarea
-                id="contact-message"
-                rows={3}
-                placeholder="Pickup location, flight details, or special requests..."
-                className="w-full bg-transparent border-b border-white/20 py-2 text-[15px] text-white focus:outline-none focus:border-white placeholder:text-zinc-500 transition-colors rounded-none font-sans resize-none"
-                value={formState.message}
-                onChange={(e) => handleInputChange("message", e.target.value)}
-              />
-            </div>
+              {/* City Pills (No Radio Circles, Unselected by Default) */}
+              <div className="pt-1">
+                <span className={labelClass}>City</span>
+                <div className="flex flex-wrap gap-2.5 mt-2" role="group" aria-label="City">
+                  {CITIES.map((city) => {
+                    const isSelected = formState.city === city;
+                    return (
+                      <button
+                        key={city}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => handleInputChange("city", city)}
+                        className={`px-4 py-2.5 min-h-[42px] rounded-full border text-xs font-heading uppercase tracking-[0.16em] transition-colors ${isSelected
+                          ? "border-[#b3122e] text-white bg-white/[0.06]"
+                          : "border-white/15 text-zinc-300 bg-transparent hover:border-white/40 hover:text-white"
+                          }`}
+                      >
+                        {city}
+                      </button>
+                    );
+                  })}
+                </div>
+                {errors.city && <p className={errorClass}>{errors.city}</p>}
+                {formState.city === "Other City" && (
+                  <div className="mt-3">
+                    <label htmlFor="contact-custom-city" className={labelClass}>
+                      City &amp; State
+                    </label>
+                    <input
+                      id="contact-custom-city"
+                      type="text"
+                      required
+                      placeholder="e.g. Los Angeles, CA or Dallas, TX"
+                      className={inputClass}
+                      value={formState.customCity}
+                      onChange={(e) => handleInputChange("customCity", e.target.value)}
+                    />
+                    {errors.customCity && <p className={errorClass}>{errors.customCity}</p>}
+                  </div>
+                )}
+              </div>
 
-            {/* Full-width Submit */}
-            <div className="pt-2">
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="cta-btn w-full min-h-[48px] h-12 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm transition-colors duration-300 shadow-xl"
-              >
-                {isSubmitting ? "Sending..." : "REQUEST MY RIDE"}
-              </Button>
-            </div>
+              {/* Service | Preferred vehicle */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div>
+                  <label htmlFor="contact-service" className={labelClass}>
+                    Service
+                  </label>
+                  <select
+                    id="contact-service"
+                    className={`${inputClass} cursor-pointer`}
+                    value={formState.service}
+                    onChange={(e) => handleInputChange("service", e.target.value)}
+                  >
+                    {SERVICES.map((srv) => (
+                      <option key={srv} value={srv} className="bg-[#07070a] text-white">
+                        {srv}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="contact-vehicle" className={labelClass}>
+                    Preferred vehicle
+                  </label>
+                  <select
+                    id="contact-vehicle"
+                    className={`${inputClass} cursor-pointer`}
+                    value={formState.vehicle}
+                    onChange={(e) => handleInputChange("vehicle", e.target.value)}
+                  >
+                    {vehicleOptions.map((vehicle) => (
+                      <option
+                        key={vehicle}
+                        value={vehicle}
+                        className="bg-[#07070a] text-white"
+                      >
+                        {vehicle}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Message (optional, 3 rows) */}
+              <div>
+                <label htmlFor="contact-message" className={labelClass}>
+                  Message (optional)
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={3}
+                  placeholder="Pickup location, flight details, or special requests..."
+                  className="w-full bg-transparent border-b border-white/20 py-2 text-[15px] text-white focus:outline-none focus:border-white placeholder:text-zinc-500 transition-colors rounded-none font-sans resize-none"
+                  value={formState.message}
+                  onChange={(e) => handleInputChange("message", e.target.value)}
+                />
+              </div>
+
+              {/* Full-width Submit */}
+              <div className="pt-2">
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="cta-btn w-full min-h-[48px] h-12 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm transition-colors duration-300 shadow-xl"
+                >
+                  {isSubmitting ? "Sending..." : "REQUEST MY RIDE"}
+                </Button>
+              </div>
             </form>
           </RevealOnScroll>
         </div>

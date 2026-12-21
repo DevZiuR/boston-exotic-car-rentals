@@ -69,12 +69,12 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#07070a] text-white pb-16 lg:pb-0 overflow-x-clip">
+    <div className="min-h-screen w-full max-w-full bg-[#07070a] text-white pb-16 lg:pb-0 overflow-x-clip">
       <Header />
       <Hero ref={heroRef} />
       <main
         id="curtain-overlay"
-        className="relative z-[2] bg-[#07070a] text-white shadow-[0_-25px_60px_rgba(0,0,0,0.9)]"
+        className="relative z-[2] w-full max-w-full overflow-x-hidden bg-[#07070a] text-white shadow-[0_-25px_60px_rgba(0,0,0,0.9)]"
       >
         <About />
         <Gallery />

@@ -1,38 +1,88 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PreFooterCTA from "@/components/PreFooterCTA";
-import { Plus, Flame, MapPin, Car as CarIcon, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { cars } from "@/data/fleet";
-import { useEffect, useRef } from "react";
-import RevealOnScroll from "@/components/RevealOnScroll";
+import FleetCard from "@/components/FleetCard";
+import { ArrowUpRight } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { BOOKING_URL, cars, FleetLocation } from "@/data/fleet";
+import { useEffect, useRef, useState, useMemo } from "react";
 
-const cleanTitle = (title: string) => title.replace(/\s*\((ATL|MIA)\)/gi, "").trim();
+type CityFilter = "All" | FleetLocation;
 
-const formatSeatsMin = (car: { seats?: string; minHours?: string }) => {
-    const seatsRaw = (car.seats || "4-6").replace(/\s*(Seats|Seat|Max|Passengers|Pax)\s*/gi, "").trim();
-    const minRaw = (car.minHours || "3-4").replace(/\s*(Hours|Hour)\s*/gi, "").trim();
-    return `${seatsRaw} seats · ${minRaw} hr min`;
-};
-
-
-const filters = [
-    "Year", "Make", "Model", "Trim", "Price", "Body Style", "Mileage",
-    "Exterior", "Interior", "Drivetrain", "Transmission", "Fuel Type", "MPG City", "Type"
+const CITY_TABS: { key: CityFilter; label: string }[] = [
+    { key: "All", label: "All" },
+    { key: "Tri-State", label: "Tri-State" },
+    { key: "Atlanta", label: "Atlanta" },
+    { key: "Miami", label: "Miami" },
 ];
 
-const Fleet = () => {
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
-    const selectedCity = searchParams.get("city") || "";
-    const cityRefs = useRef<Record<string, HTMLDivElement | null>>({});
+const CITY_SECTIONS: { key: FleetLocation; heading: string; subheading?: string }[] = [
+    { key: "Tri-State", heading: "TRI-STATE", subheading: "NYC, NJ, PA, CT" },
+    { key: "Atlanta", heading: "ATLANTA" },
+    { key: "Miami", heading: "MIAMI" },
+];
 
-    // Auto-scroll to the selected city section when arriving from dropdown
+const normalizeCityParam = (raw: string | null): CityFilter => {
+    if (!raw) return "All";
+    const lower = raw.toLowerCase();
+    if (lower === "new york" || lower === "tri-state" || lower === "tristate") return "Tri-State";
+    if (lower === "atlanta") return "Atlanta";
+    if (lower === "miami") return "Miami";
+    return "All";
+};
+
+const getGridColumns = (): number => {
+    if (typeof window === "undefined") return 3;
+    if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+    if (window.matchMedia("(min-width: 768px)").matches) return 2;
+    return 1;
+};
+
+const Fleet = () => {
+    const [searchParams] = useSearchParams();
+    const initialCity = normalizeCityParam(searchParams.get("city"));
+    const [activeCity, setActiveCity] = useState<CityFilter>(initialCity);
+    const [displayedCity, setDisplayedCity] = useState<CityFilter>(initialCity);
+    const [isFadingOut, setIsFadingOut] = useState(false);
+    const [tabRevision, setTabRevision] = useState(0);
+    const [columns, setColumns] = useState<number>(() => getGridColumns());
+    const [lockedMinHeight, setLockedMinHeight] = useState<number | null>(null);
+
+    const cityRefs = useRef<Record<string, HTMLDivElement | null>>({});
+    const sectionsWrapRef = useRef<HTMLDivElement>(null);
+    const swapTimerRef = useRef<number | null>(null);
+    const releaseTimerRef = useRef<number | null>(null);
+
     useEffect(() => {
-        if (selectedCity && cityRefs.current[selectedCity]) {
+        if (typeof window === "undefined") return;
+        const lgMq = window.matchMedia("(min-width: 1024px)");
+        const mdMq = window.matchMedia("(min-width: 768px)");
+        const updateCols = () => setColumns(getGridColumns());
+
+        updateCols();
+        lgMq.addEventListener("change", updateCols);
+        mdMq.addEventListener("change", updateCols);
+
+        return () => {
+            lgMq.removeEventListener("change", updateCols);
+            mdMq.removeEventListener("change", updateCols);
+        };
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
+            if (releaseTimerRef.current !== null) window.clearTimeout(releaseTimerRef.current);
+        };
+    }, []);
+
+    useEffect(() => {
+        const nextCity = normalizeCityParam(searchParams.get("city"));
+        setActiveCity(nextCity);
+        setDisplayedCity(nextCity);
+        if (nextCity !== "All" && cityRefs.current[nextCity]) {
             setTimeout(() => {
-                const element = cityRefs.current[selectedCity];
+                const element = cityRefs.current[nextCity];
                 if (element) {
                     const header = document.querySelector("header");
                     const headerHeight = header ? header.getBoundingClientRect().height : 80;
@@ -44,132 +94,145 @@ const Fleet = () => {
                 }
             }, 300);
         }
-    }, [selectedCity]);
+    }, [searchParams]);
+
+    const handleCityTabChange = (nextCity: CityFilter) => {
+        if (nextCity === activeCity) return;
+
+        setActiveCity(nextCity);
+
+        if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
+        if (releaseTimerRef.current !== null) window.clearTimeout(releaseTimerRef.current);
+
+        const reducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reducedMotion) {
+            setDisplayedCity(nextCity);
+            setTabRevision((prev) => prev + 1);
+            setIsFadingOut(false);
+            setLockedMinHeight(null);
+            return;
+        }
+
+        if (sectionsWrapRef.current) {
+            setLockedMinHeight(sectionsWrapRef.current.offsetHeight);
+        }
+        setIsFadingOut(true);
+
+        swapTimerRef.current = window.setTimeout(() => {
+            setDisplayedCity(nextCity);
+            setTabRevision((prev) => prev + 1);
+            setIsFadingOut(false);
+
+            releaseTimerRef.current = window.setTimeout(() => {
+                setLockedMinHeight(null);
+            }, 320);
+        }, 130);
+    };
+
+    const visibleSections = useMemo(() => {
+        if (displayedCity === "All") return CITY_SECTIONS;
+        return CITY_SECTIONS.filter((section) => section.key === displayedCity);
+    }, [displayedCity]);
+
     return (
-        <div className="min-h-screen bg-[#07070a] text-white">
+        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#07070a] text-white">
             <Header />
-            <main className="pt-32 lg:pt-40 pb-16 px-4 md:px-8 max-w-[1600px] mx-auto">
-                <div className="flex flex-col lg:flex-row gap-8 mt-8 text-white">
-                    {/* Sidebar */}
-                    <aside className="w-full lg:w-64 flex-shrink-0">
-                        <div className="mb-4">
-                            <div className="inline-flex items-center gap-2 bg-[#b3122e] text-white px-3 py-1 text-sm font-medium rounded-sm mb-4">
-                                Available
-                                <button className="hover:text-gray-200">✕</button>
-                            </div>
-                            <div className="flex justify-between items-center text-sm border-b border-white/10 pb-4">
-                                <span className="font-medium text-zinc-300">1 applied</span>
-                                <button className="text-[#b3122e] font-medium hover:underline">[Clear]</button>
-                            </div>
-                        </div>
+            <main className="pt-32 lg:pt-40 pb-20 px-4 md:px-8 max-w-[1400px] mx-auto">
+                {/* Page Heading */}
+                <div className="text-center mb-10 sm:mb-12">
+                    <h1 className="font-heading uppercase text-white text-4xl sm:text-5xl md:text-6xl leading-[1.0] tracking-[-0.02em]">
+                        CHOOSE YOUR ARRIVAL.
+                    </h1>
+                </div>
 
-                        <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-4 lg:gap-x-0 text-sm">
-                            {filters.map((filter) => (
-                                <div key={filter} className="border-b border-white/10 py-4 flex justify-between items-center cursor-pointer hover:bg-white/5 transition-colors">
-                                    <span className="font-semibold text-zinc-200 truncate pr-2">{filter}</span>
-                                    <Plus className="w-4 h-4 text-zinc-400 flex-shrink-0" />
-                                </div>
-                            ))}
-                        </div>
-                    </aside>
-
-                    {/* Grid */}
-                    <div className="flex-1">
-                        <div className="bg-white/5 border border-white/10 p-4 mb-8 text-sm text-zinc-300 space-y-1 rounded-sm">
-                            <p className="font-semibold text-white uppercase tracking-wide mb-2 text-sm">Important Information</p>
-                            <p className="text-sm">• Click any vehicle below to <span className="font-bold text-white">book</span> with a professional chauffeur.</p>
-                            <p className="text-sm">• Rates are <span className="font-bold text-white">per hour</span>; most vehicles have a 3–4 hour minimum. Tolls and fees may apply.</p>
-                            <p className="text-sm">• All vehicles are <span className="font-bold text-white">chauffeur-driven</span> — no self-drive rentals.</p>
-                        </div>
-
-                        {["New York", "Miami", "Atlanta", "Nationwide"].map((city, index) => (
-                            <div
-                                key={city}
-                                className={index > 0 ? "mt-12" : ""}
-                                ref={el => { cityRefs.current[city] = el; }}
+                {/* City Tabs */}
+                <div className="flex items-center justify-center gap-6 sm:gap-10 overflow-x-auto pb-3 mb-12 scrollbar-none border-b border-white/10">
+                    {CITY_TABS.map((tab) => {
+                        const isActive = activeCity === tab.key;
+                        return (
+                            <button
+                                key={tab.key}
+                                type="button"
+                                aria-pressed={isActive}
+                                onClick={() => handleCityTabChange(tab.key)}
+                                className={`relative flex-shrink-0 min-h-[44px] pb-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 flex items-center bg-transparent border-0 shadow-none outline-none focus-visible:text-white ${
+                                    isActive ? "text-white" : "text-zinc-400 hover:text-white"
+                                }`}
                             >
-                                <h2 className="font-heading uppercase text-4xl font-normal mb-6 border-b border-white/10 pb-2 transition-colors text-white">
-                                    <span>{city} INVENTORY</span>
-                                    {selectedCity === city && (
-                                        <span className="ml-3 text-sm font-semibold bg-[#b3122e] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider align-middle">Selected</span>
+                                <span>{tab.label}</span>
+                                {isActive && (
+                                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#b3122e]" />
+                                )}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* City Sections */}
+                <div
+                    ref={sectionsWrapRef}
+                    style={
+                        lockedMinHeight !== null
+                            ? { minHeight: `${lockedMinHeight}px` }
+                            : undefined
+                    }
+                    className={`transition-opacity duration-150 ease-out ${
+                        isFadingOut ? "opacity-0" : "opacity-100"
+                    }`}
+                >
+                    {visibleSections.map((section, sectionIndex) => {
+                        const sectionCars = cars.filter((car) => car.location === section.key);
+                        return (
+                            <div
+                                key={`${section.key}-${tabRevision}`}
+                                className={sectionIndex > 0 ? "mt-16" : ""}
+                                ref={(el) => {
+                                    cityRefs.current[section.key] = el;
+                                }}
+                            >
+                                <div className="flex flex-wrap items-baseline gap-3 mb-6 border-b border-white/10 pb-3">
+                                    <h2 className="font-heading uppercase text-3xl sm:text-4xl font-normal text-white">
+                                        {section.heading}
+                                    </h2>
+                                    {section.subheading && (
+                                        <span className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
+                                            {section.subheading}
+                                        </span>
                                     )}
-                                </h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                    {cars.filter(car => car.location === city || car.location === "Nationwide" || city === "Nationwide").map((car, carIndex) => (
-                                        <RevealOnScroll key={`${city}-${car.id}`} staggerIndex={carIndex % 6} className="h-full">
-                                            <div
-                                                className="border border-neutral-800 bg-[#161616] flex flex-col group h-full rounded-xl overflow-hidden"
-                                            >
-                                                <div className="relative aspect-[16/10] overflow-hidden bg-neutral-900">
-                                                    {car.image ? (
-                                                        <img src={car.image} alt={cleanTitle(car.title)} className="w-full h-full object-cover transition-transform duration-500" />
-                                                    ) : (
-                                                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 to-neutral-950 text-neutral-500">
-                                                            <CarIcon className="w-10 h-10 mb-2 stroke-[1.5] text-neutral-600" />
-                                                            <span className="text-[11px] uppercase tracking-widest font-mono text-neutral-400">Photo Coming Soon</span>
-                                                        </div>
-                                                    )}
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
+                                </div>
 
-                                                    {/* Location Badge */}
-                                                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 text-[11px] font-bold uppercase tracking-wider text-white">
-                                                        <MapPin className="w-3 h-3 text-[#b3122e]" />
-                                                        <span>{car.location === "New York" ? "Tri-State" : car.location}</span>
-                                                    </div>
-
-                                                    {car.hot && (
-                                                        <div className="absolute top-3.5 right-3.5 bg-black/75 backdrop-blur-md text-white border border-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md flex items-center gap-1 shadow-sm">
-                                                            <Flame className="w-3 h-3 text-[#b3122e]" />
-                                                            Hot
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
-                                                    <div>
-                                                        <h3 className="text-lg font-bold text-white tracking-tight line-clamp-1">
-                                                            {cleanTitle(car.title)}
-                                                        </h3>
-                                                        <p className="text-xs text-zinc-400 font-sans mt-1">
-                                                            {formatSeatsMin(car)}
-                                                        </p>
-                                                    </div>
-
-                                                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-neutral-800/80 mt-auto">
-                                                        <div>
-                                                            {car.price ? (
-                                                                <div className="text-lg font-bold text-white">
-                                                                    <span className="text-[#b3122e]">{car.price}</span>
-                                                                    <span className="text-xs text-zinc-400 font-normal">/hr</span>
-                                                                </div>
-                                                            ) : (
-                                                                <span className="text-sm font-bold text-zinc-300">Ask for rate</span>
-                                                            )}
-                                                        </div>
-
-                                                        <Button
-                                                            className="cta-btn px-4 py-2.5 min-h-[44px] bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-lg transition-all duration-300 flex items-center gap-1.5 shadow-md flex-shrink-0 h-auto"
-                                                            onClick={e => {
-                                                                e.stopPropagation();
-                                                                if (!car.price || car.bookingUrl === "#contact") {
-                                                                    navigate("/#contact");
-                                                                } else {
-                                                                    window.open(car.bookingUrl || "https://smooveluxurybooking.as.me/schedule/b24e2156", "_blank", "noopener,noreferrer");
-                                                                }
-                                                            }}
-                                                        >
-                                                            <span>{car.price ? "Book Now" : "Ask for Rate"}</span>
-                                                            <ArrowUpRight className="w-3.5 h-3.5" />
-                                                        </Button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </RevealOnScroll>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                                    {sectionCars.map((car, index) => (
+                                        <FleetCard
+                                            key={`${car.id}-${tabRevision}`}
+                                            car={car}
+                                            index={index}
+                                            columns={columns}
+                                            isTabSwitch={tabRevision > 0}
+                                            showPhotoBadge
+                                            showLocationEyebrow={false}
+                                        />
                                     ))}
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                        );
+                    })}
+                </div>
+
+                {/* View All Packages Button */}
+                <div className="mt-14 flex justify-center">
+                    <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cta-btn min-h-[48px] px-8 py-3.5 bg-transparent text-white uppercase rounded-sm border border-white/70 hover:bg-white/10 transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    >
+                        <span>VIEW ALL PACKAGES</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                    </a>
                 </div>
             </main>
             <PreFooterCTA />

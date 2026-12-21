@@ -4,7 +4,7 @@ import { BOOKING_URL } from "./Header";
 
 const MobileCTA = () => {
   const location = useLocation();
-  const [heroButtonsVisible, setHeroButtonsVisible] = useState(true);
+  const [pastHero, setPastHero] = useState(false);
   const [contactVisible, setContactVisible] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,26 +25,32 @@ const MobileCTA = () => {
   }, []);
 
   useEffect(() => {
-    const heroActionsEl = document.getElementById("hero-actions");
+    const heroEl = document.getElementById("home");
+    const curtainEl = document.getElementById("curtain-overlay");
     const contactEl = document.getElementById("contact");
     const footerEl = document.querySelector("footer");
 
-    if (!heroActionsEl) {
-      setHeroButtonsVisible(false);
-    }
+    const updatePastHero = () => {
+      if (!heroEl) {
+        setPastHero(true);
+        return;
+      }
+
+      if (curtainEl) {
+        // Curtain overlay slides up over the sticky hero; show bar only once past the hero
+        const curtainTop = curtainEl.getBoundingClientRect().top;
+        setPastHero(curtainTop <= Math.min(120, window.innerHeight * 0.16));
+      } else {
+        const heroHeight = heroEl.offsetHeight || window.innerHeight;
+        setPastHero(window.scrollY >= heroHeight * 0.9);
+      }
+    };
+
+    updatePastHero();
+    window.addEventListener("scroll", updatePastHero, { passive: true });
+    window.addEventListener("resize", updatePastHero, { passive: true });
 
     const observers: IntersectionObserver[] = [];
-
-    if (heroActionsEl) {
-      const heroObs = new IntersectionObserver(
-        ([entry]) => {
-          setHeroButtonsVisible(entry.isIntersecting);
-        },
-        { threshold: 0.05 }
-      );
-      heroObs.observe(heroActionsEl);
-      observers.push(heroObs);
-    }
 
     if (contactEl) {
       const contactObs = new IntersectionObserver(
@@ -69,6 +75,8 @@ const MobileCTA = () => {
     }
 
     return () => {
+      window.removeEventListener("scroll", updatePastHero);
+      window.removeEventListener("resize", updatePastHero);
       observers.forEach((obs) => obs.disconnect());
     };
   }, [location.pathname]);
@@ -76,16 +84,16 @@ const MobileCTA = () => {
   const isVisible =
     !isExcludedRoute &&
     !menuOpen &&
-    !heroButtonsVisible &&
+    pastHero &&
     !contactVisible &&
     !footerVisible;
 
   return (
     <div
       aria-hidden={!isVisible}
-      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden px-[12px] pointer-events-none"
+      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden px-3 pointer-events-none"
       style={{
-        paddingBottom: "max(12px, env(safe-area-inset-bottom))",
+        paddingBottom: "max(8px, env(safe-area-inset-bottom))",
         transform: isVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 120%, 0)",
         opacity: isVisible ? 1 : 0,
         transition:
@@ -98,7 +106,7 @@ const MobileCTA = () => {
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={isVisible ? 0 : -1}
-        className={`cta-btn w-full h-[52px] rounded-[4px] bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase flex items-center justify-center shadow-2xl transition-colors ${
+        className={`cta-btn w-full h-[48px] rounded-[4px] bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase flex items-center justify-center shadow-2xl transition-colors ${
           isVisible ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >

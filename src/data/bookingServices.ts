@@ -262,7 +262,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "First-class comfort for groups of 10–13 passengers. Custom blonde leather seating, smart TVs, bar console, and walk-in headroom.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=85724156",
   },
   {
@@ -275,7 +275,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "Executive black high-roof Sprinter. 10–13 passenger luxury seating, privacy tinted windows, and premium sound for group outings.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=85724440",
   },
   {
@@ -288,7 +288,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "High-capacity executive luxury for up to 18 passengers. Deep rear luggage bay, charging ports at every seat, and corporate comfort.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=91487128",
   },
   {
@@ -301,7 +301,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 60,
     durationDisplay: "Hourly Booking",
     description: "Ultra-luxury custom Maybach interior Sprinter for 8–10 passengers. Reclining captain chairs, starlight ceiling, and bar setup.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=95806002",
   },
 
@@ -448,7 +448,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "Atlanta luxury Sprinter van for 12 passengers. Executive seating, high roof, and smooth transport for group nightlife and events.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=91128859",
   },
   {
@@ -461,7 +461,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "Brand new 2025 executive Sprinter for 13 passengers in Atlanta. $180 per hour, 4 hours minimum booking.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=91127812",
   },
   {
@@ -474,7 +474,7 @@ export const bookingServices: BookingService[] = [
     durationMinutes: 240,
     durationDisplay: "4 Hours Minimum",
     description: "Intimate executive 7-passenger Sprinter for airport transfers, private dinner transit, and small groups in Atlanta. 4 hours minimum.",
-    image: "/images/services/sprinter.jpg",
+    image: "/images/fleet/Futuristic-Interior.png",
     bookingUrl: "https://smooveluxurybooking.as.me/?appointmentType=91127668",
   },
 

@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const BOOKING_URL = "https://smooveluxurybooking.as.me/schedule/b24e2156";
 
@@ -17,24 +18,31 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
   const navigate = useNavigate();
   const bgRef = useRef<HTMLDivElement>(null);
   const [heroVisible, setHeroVisible] = useState<boolean>(() => getInitialHeroVisible());
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    if (mq.matches) {
-      setHeroVisible(true);
-      return;
-    }
+    const handleMotionChange = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) setHeroVisible(true);
+    };
+    handleMotionChange();
+    mq.addEventListener("change", handleMotionChange);
 
-    if (heroVisible) return;
+    if (mq.matches || heroVisible) {
+      return () => mq.removeEventListener("change", handleMotionChange);
+    }
 
     const onLift = () => setHeroVisible(true);
     window.addEventListener("smoove:curtain-lift", onLift);
     const safetyTimer = window.setTimeout(() => setHeroVisible(true), 2800);
 
     return () => {
+      mq.removeEventListener("change", handleMotionChange);
       window.removeEventListener("smoove:curtain-lift", onLift);
       window.clearTimeout(safetyTimer);
     };
@@ -69,11 +77,23 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const revealStyle = (delayMs: number): React.CSSProperties => ({
+    opacity: heroVisible ? 1 : 0,
+    transform:
+      reducedMotion || heroVisible
+        ? "translate3d(0, 0, 0)"
+        : "translate3d(0, 22px, 0)",
+    transition: reducedMotion
+      ? "none"
+      : `opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`,
+    willChange: reducedMotion ? "auto" : "opacity, transform",
+  });
+
   return (
     <section
       ref={ref}
       id="home"
-      className="sticky top-0 z-[1] min-h-screen bg-black flex flex-col justify-end md:justify-center items-start overflow-hidden pt-24 pb-24 md:pt-28 md:pb-16 will-change-[transform,opacity]"
+      className="sticky top-0 z-[1] min-h-screen w-full max-w-full bg-black flex flex-col justify-end md:justify-center items-start overflow-hidden pt-24 pb-24 md:pt-28 md:pb-16 will-change-[transform,opacity]"
     >
       {/* Background Image with Parallax */}
       <div
@@ -110,16 +130,16 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
           className="md:hidden absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 38%, rgba(0,0,0,0.25) 62%, rgba(0,0,0,0) 80%)",
+              "linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 38%, rgba(0,0,0,0.22) 62%, rgba(0,0,0,0) 80%)",
           }}
         />
 
-        {/* Desktop left-to-right gradient */}
+        {/* Subtle left-to-right dark gradient over photo for text legibility */}
         <div
-          className="hidden md:block absolute inset-0"
+          className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.05) 65%, rgba(0,0,0,0) 100%)",
+              "linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.38) 42%, rgba(0,0,0,0) 75%)",
           }}
         />
 
@@ -133,67 +153,59 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
         />
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 w-full px-5 sm:px-8 md:px-0 md:pl-[96px] md:max-w-[calc(660px+96px)] text-left flex flex-col items-start">
-        <div
-          className="flex flex-col items-start w-full"
-          style={{
-            opacity: heroVisible ? 1 : 0,
-            transform: heroVisible
-              ? "translate3d(0, 0, 0)"
-              : "translate3d(0, 22px, 0)",
-            transition: reducedMotion
-              ? "none"
-              : "opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms",
-            willChange: "opacity, transform",
-          }}
-        >
-          <h1 className="text-white mb-5 md:mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] text-left">
-            <span className="block font-heading text-white uppercase text-[48px] sm:text-[56px] md:text-[72px] lg:text-[84px] leading-[1.0] tracking-[-0.02em]">
+      {/* Main Content — shifted slightly left & down for clear breathing room from her raised hand */}
+      <div className="relative z-10 w-full px-5 sm:px-8 md:pl-[40px] lg:pl-[48px] md:pr-8 md:mt-10 lg:mt-12 text-left flex flex-col items-start">
+        <div className="flex flex-col items-start w-full max-w-full overflow-hidden">
+          {/* H1: Condensed Bold Uppercase + Italic Serif Accent */}
+          <h1 className="text-left text-[clamp(2.35rem,10.2vw,3.9rem)] sm:text-[clamp(3.6rem,7.8vw,6.8rem)] lg:text-[clamp(4.4rem,7.4vw,7.6rem)] leading-[1.0] mb-5 md:mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-full">
+            <span
+              style={revealStyle(0)}
+              className="block font-heading font-bold uppercase text-white tracking-[0.01em] leading-[1.0] whitespace-nowrap"
+            >
               ARRIVE UNDER
             </span>
-            <span className="block font-heading text-white uppercase text-[48px] sm:text-[56px] md:text-[72px] lg:text-[84px] leading-[1.0] tracking-[-0.02em] mt-1">
-              THE STARS.
+            <span
+              style={revealStyle(120)}
+              className="block hero-serif-accent text-[#b3122e] text-[1.16em] leading-[0.98] tracking-[-0.01em] whitespace-nowrap mt-0.5"
+            >
+              the stars.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-xl text-white/90 font-sans max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] tracking-wide">
-            Nationwide luxury chauffeur service across all 50 states — Escalades,
-            Maybachs, Rolls-Royces and Sprinters, featured in the Tri-State,
-            Atlanta and Miami.
+          {/* Subtext */}
+          <p
+            style={revealStyle(240)}
+            className="font-sans font-light text-sm sm:text-[15px] md:text-base text-[#cfcfcf] max-w-[520px] leading-relaxed tracking-[0.01em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+          >
+            Chauffeured Escalades, Maybachs and Sprinters. All 50 states.
           </p>
         </div>
 
         {/* Action Buttons */}
         <div
           id="hero-actions"
-          className="relative z-10 mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4 w-full sm:w-auto"
-          style={{
-            opacity: heroVisible ? 1 : 0,
-            transform: heroVisible
-              ? "translate3d(0, 0, 0)"
-              : "translate3d(0, 22px, 0)",
-            transition: reducedMotion
-              ? "none"
-              : "opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 220ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 220ms",
-            willChange: "opacity, transform",
-          }}
+          style={revealStyle(360)}
+          className="relative z-10 mt-8 sm:mt-9 md:mt-11 flex flex-col sm:flex-row items-start sm:items-center justify-start gap-5 sm:gap-8 w-full sm:w-auto"
         >
           <button
+            type="button"
             onClick={() =>
               window.open(BOOKING_URL, "_blank", "noopener,noreferrer")
             }
-            className="cta-btn group relative w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-[#b3122e] text-white uppercase transition-all duration-300 hover:bg-[#8e0e24] overflow-hidden rounded-sm shadow-xl flex items-center justify-center"
+            className="cta-btn group relative w-full sm:w-auto px-10 py-[18px] bg-[#b3122e] hover:bg-[#c81635] text-white uppercase rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_12px_36px_rgba(179,18,46,0.45)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center"
           >
-            <span className="relative z-10">Book Your Ride</span>
+            <span className="relative z-10 tracking-[0.16em]">BOOK YOUR RIDE</span>
           </button>
 
           <button
+            type="button"
             onClick={() => navigate("/fleet")}
-            style={{ border: "1px solid rgba(255,255,255,0.7)" }}
-            className="cta-btn w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-transparent text-white uppercase transition-all duration-300 rounded-sm hover:bg-[rgba(255,255,255,0.1)] flex items-center justify-center"
+            className="cta-btn group min-h-[48px] py-3 px-1 bg-transparent border-0 text-[#e5e5e5] hover:text-white active:underline focus-visible:underline underline-offset-4 decoration-[#e5e5e5] uppercase transition-colors duration-300 inline-flex items-center gap-2.5"
           >
-            View the Fleet
+            <span className="tracking-[0.14em] group-active:underline group-focus-visible:underline underline-offset-4">
+              VIEW THE FLEET
+            </span>
+            <ArrowRight className="w-4 h-4 text-[#b3122e] transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </div>

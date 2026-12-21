@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "lenis/dist/lenis.css";
 
 @tailwind base;
@@ -101,12 +101,20 @@ All colors MUST be HSL. Red and black premium automotive aesthetic.
   }
 
   @media (max-width: 767px) {
-    input, select, textarea {
+
+    input,
+    select,
+    textarea {
       font-size: 16px !important;
     }
   }
 
-  h1, h2, h3, h4, h5, h6,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
   .font-heading,
   .heading-font {
     @apply uppercase;
@@ -186,11 +194,20 @@ button.cta-btn {
   text-transform: uppercase !important;
 }
 
+/* Hero Italic Serif Accent ("the stars.") */
+.hero-serif-accent {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  text-transform: lowercase !important;
+}
+
 /* Marquee CSS Transform Loop */
 @keyframes marqueeScroll {
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -334,10 +351,13 @@ button.cta-btn {
 }
 
 @keyframes heroStarTwinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.12;
     transform: scale(0.75);
   }
+
   50% {
     opacity: 0.85;
     transform: scale(1.25);
@@ -345,16 +365,14 @@ button.cta-btn {
 }
 
 .hero-starlight-sheen {
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    transparent 40%,
-    rgba(255, 255, 255, 0.035) 48%,
-    rgba(214, 110, 136, 0.07) 50%,
-    rgba(255, 255, 255, 0.035) 52%,
-    transparent 60%,
-    transparent 100%
-  );
+  background: linear-gradient(115deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.035) 48%,
+      rgba(214, 110, 136, 0.07) 50%,
+      rgba(255, 255, 255, 0.035) 52%,
+      transparent 60%,
+      transparent 100%);
   background-size: 250% 250%;
   animation: heroStarlightSweep 10s ease-in-out infinite;
 }
@@ -363,9 +381,11 @@ button.cta-btn {
   0% {
     background-position: -120% -120%;
   }
+
   50% {
     background-position: 120% 120%;
   }
+
   100% {
     background-position: 240% 240%;
   }
@@ -376,6 +396,7 @@ button.cta-btn {
   from {
     stroke-dashoffset: 48;
   }
+
   to {
     stroke-dashoffset: 0;
   }
@@ -386,10 +407,12 @@ button.cta-btn {
     transform: scale(0.85);
     opacity: 0.7;
   }
+
   70% {
     transform: scale(2.1);
     opacity: 0;
   }
+
   100% {
     transform: scale(2.1);
     opacity: 0;
@@ -412,14 +435,203 @@ button.cta-btn {
   animation: mapBeaconPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+/* Fleet Card Scroll Reveal, Hover Lift & Reserve Pill CTA */
+.fleet-card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  will-change: opacity, transform;
+}
+
+.fleet-card-reveal.is-tab-switch {
+  transform: translate3d(0, 12px, 0);
+}
+
+.fleet-card-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.fleet-card-photo-settle {
+  transform: scale(1.06);
+  transition: transform 900ms ease-out;
+  will-change: transform;
+}
+
+.fleet-card-photo-settle.is-visible {
+  transform: scale(1);
+}
+
+.fleet-card {
+  transition: transform 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+  will-change: transform;
+}
+
+.fleet-card-img {
+  transition: transform 500ms ease-out;
+  will-change: transform;
+}
+
+.fleet-reserve-btn {
+  transition: background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out;
+}
+
+.fleet-reserve-arrow {
+  transition: transform 250ms ease-out;
+}
+
+.fleet-reserve-btn:focus-visible {
+  background-color: #b3122e;
+  border-color: #b3122e;
+}
+
+/* Hover states strictly scoped to hover-capable devices (disabled on mobile touch) */
+@media (hover: hover) and (pointer: fine) {
+  .fleet-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(179, 18, 46, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(179, 18, 46, 0.35),
+      0 14px 32px -10px rgba(179, 18, 46, 0.35);
+  }
+
+  .fleet-card:hover .fleet-card-img {
+    transform: scale(1.04);
+  }
+
+  .fleet-card:hover .fleet-reserve-btn {
+    background-color: #b3122e;
+    border-color: #b3122e;
+  }
+
+  .fleet-card:hover .fleet-reserve-arrow {
+    transform: translate3d(4px, -4px, 0);
+  }
+
+  .fleet-card .fleet-reserve-btn:hover {
+    background-color: #cf1838;
+    border-color: #cf1838;
+  }
+}
+
+/* Shoot The Night Gallery Scroll Reveal, Soft Curtain & Hover */
+.shoot-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.shoot-reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.shoot-photo-settle {
+  transform: scale(1.05);
+  transition-property: transform;
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.shoot-photo-settle.is-visible {
+  transform: scale(1);
+}
+
+.shoot-curtain {
+  height: 135%;
+  background: linear-gradient(to bottom,
+      #000000 0%,
+      #000000 72%,
+      rgba(0, 0, 0, 0) 100%);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition-property: transform, opacity;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.shoot-curtain.is-visible {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+}
+
+.shoot-photo-img {
+  transition: transform 600ms ease-out;
+  will-change: transform;
+}
+
+.shoot-hover-border {
+  border: 1px solid rgba(179, 18, 46, 0.4);
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shoot-card:hover .shoot-photo-img {
+    transform: scale(1.04);
+  }
+
+  .shoot-card:hover .shoot-hover-border {
+    opacity: 1;
+  }
+}
+
+/* Shared Section Scroll Fade-In & Rise Reveal (Services, Policies, Nationwide) */
+.section-fade-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 24px), 0) scale(var(--reveal-scale, 1));
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.section-fade-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 /* Accessibility: Respect prefers-reduced-motion (disable all of it) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  .fleet-card-reveal,
+  .shoot-reveal-item,
+  .section-fade-reveal {
+    transform: none !important;
+    transition: opacity 200ms ease-out !important;
+    transition-delay: 0ms !important;
+    will-change: opacity !important;
+  }
+
+  .shoot-curtain {
+    display: none !important;
+  }
+
+  .fleet-card-photo-settle,
+  .fleet-card,
+  .fleet-card-img,
+  .fleet-reserve-arrow,
+  .shoot-photo-settle,
+  .shoot-photo-img {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
   .scroll-reveal {
     opacity: 1 !important;
     transform: none !important;
@@ -427,21 +639,25 @@ button.cta-btn {
     transition: none !important;
     will-change: auto !important;
   }
+
   .section-divider-bar {
     transform: scaleX(1) !important;
     transition: none !important;
     will-change: auto !important;
   }
+
   .hero-parallax-bg {
     transform: none !important;
     will-change: auto !important;
   }
+
   .starlight-shimmer-layer,
   .hero-star-twinkle,
   .hero-starlight-sheen {
     display: none !important;
     animation: none !important;
   }
+
   .marquee-track,
   .map-arc-flow,
   .map-arc-flow-slow,
