@@ -69,7 +69,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen w-full max-w-full bg-[#07070a] text-white pb-16 lg:pb-0 overflow-x-clip">
+    <div className="min-h-screen w-full max-w-full bg-[#07070a] text-white mobile-cta-spacer overflow-x-clip">
       <Header />
       <Hero ref={heroRef} />
       <main

@@ -166,7 +166,7 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
             </span>
             <span
               style={revealStyle(120)}
-              className="block font-heading font-bold uppercase text-[#b3122e] tracking-[0.01em] leading-[1.0] whitespace-nowrap"
+              className="block font-heading font-bold uppercase text-white tracking-[0.01em] leading-[1.0] whitespace-nowrap"
             >
               THE STARS.
             </span>

@@ -81,8 +81,8 @@ const Preloader = () => {
             document.documentElement.style.overflow = prevHtmlOverflow;
             document.body.style.overflow = prevBodyOverflow;
             setPhase("done");
-          }, 800);
-        }, 250);
+          }, 1300);
+        }, 350);
       }, remainingMin);
     });
 
@@ -110,7 +110,7 @@ const Preloader = () => {
         transform: isCurtainLifting
           ? "translate3d(0, -100%, 0)"
           : "translate3d(0, 0, 0)",
-        transition: "transform 800ms cubic-bezier(0.76, 0, 0.24, 1)",
+        transition: "transform 1300ms cubic-bezier(0.76, 0, 0.24, 1)",
         willChange: "transform",
       }}
     >
@@ -123,7 +123,7 @@ const Preloader = () => {
           opacity: isLogoFadingOut ? 0 : logoVisible ? 1 : 0,
           transform: logoVisible ? "scale(1)" : "scale(0.95)",
           transition: isLogoFadingOut
-            ? "opacity 250ms ease, transform 500ms ease-out"
+            ? "opacity 350ms ease, transform 550ms ease-out"
             : "opacity 500ms ease-out, transform 500ms ease-out",
           willChange: "opacity, transform",
         }}

@@ -72,7 +72,7 @@ const Policies = () => {
         </ScrollFade>
 
         {/* Structured 2-Column Editorial Grid on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
           {POLICY_ROWS.map((row, index) => {
             const isKeyRule = Boolean(row.highlighted);
             return (
@@ -84,7 +84,7 @@ const Policies = () => {
                 className="h-full"
               >
                 <div
-                  className={`group relative h-full flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 px-6 sm:px-8 py-7 lg:py-8 border border-white/[0.08] transition-colors duration-200 ${
+                  className={`group relative h-full flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 p-5 sm:px-8 sm:py-7 lg:py-8 border border-white/[0.08] transition-colors duration-200 ${
                     isKeyRule
                       ? "bg-[#b3122e]"
                       : "bg-[#0b0b0b] hover:bg-[#b3122e]"

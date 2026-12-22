@@ -536,10 +536,10 @@ const ServicesSection = () => {
 
                       {/* Index Number */}
                       <span
-                        className={`relative z-10 w-10 lg:w-14 shrink-0 self-start pt-1.5 font-mono text-xs lg:text-sm tracking-[0.2em] transition-colors duration-500 ${
+                        className={`relative z-10 inline-flex items-center justify-center w-9 h-7 lg:w-11 lg:h-8 rounded-sm shrink-0 self-start mt-1 font-mono text-xs lg:text-sm tracking-[0.12em] leading-none transition-colors duration-500 ${
                           isHighlighted
-                            ? "text-white/90"
-                            : "text-zinc-500 group-hover:text-white/90 group-focus-visible:text-white/90"
+                            ? "bg-white text-[#b3122e]"
+                            : "bg-[#b3122e] text-white group-hover:bg-white group-hover:text-[#b3122e] group-focus-visible:bg-white group-focus-visible:text-[#b3122e]"
                         }`}
                       >
                         {service.number}
@@ -651,8 +651,6 @@ const ServicesSection = () => {
             <ol className="divide-y divide-white/[0.14]">
               {EDITORIAL_SERVICES.map((service, index) => {
                 const isOpen = openMobileId === service.id;
-                const isHighlighted =
-                  openMobileId !== null ? isOpen : index === 0;
                 const isDecoded = Boolean(decodedImages[service.id]);
                 const panelId = `service-panel-${service.id}`;
                 const triggerId = `service-trigger-${service.id}`;
@@ -666,150 +664,156 @@ const ServicesSection = () => {
                     distancePx={20}
                     className="relative"
                   >
-                    <div
-                      style={{
-                        transitionTimingFunction:
-                          "cubic-bezier(0.22, 1, 0.36, 1)",
-                      }}
-                      className={`relative px-4 -mx-4 transition-colors duration-500 ${
-                        isHighlighted ? "bg-[#b3122e]" : ""
-                      }`}
-                    >
-                    <button
-                      id={triggerId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => handleToggleMobileRow(service.id)}
-                      className="w-full text-left py-6 px-0 font-normal tracking-normal leading-normal flex items-start justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
-                    >
-                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                        <span
-                          className={`font-mono font-normal leading-none text-xs tracking-[0.18em] pt-2 shrink-0 transition-colors duration-300 ${
-                            isHighlighted ? "text-white/90" : "text-zinc-500"
-                          }`}
-                        >
-                          {service.number}
-                        </span>
-
-                        <div className="min-w-0 flex-1">
-                          <span className="block font-heading uppercase text-white text-[28px] sm:text-3xl leading-[1.02] tracking-[-0.01em] font-normal">
-                            {service.title}
-                          </span>
-
-                          <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-                            {service.tags.map((tag) => (
-                              <span
-                                key={tag.label}
-                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-normal leading-normal uppercase tracking-[0.11em] transition-colors duration-300 ${
-                                  tag.isPrice
-                                    ? isHighlighted
-                                      ? "border-white/75 bg-white/15 text-white"
-                                      : "border-white/25 bg-white/[0.05] text-white"
-                                    : isHighlighted
-                                      ? "border-white/40 bg-black/15 text-white"
-                                      : "border-white/15 bg-white/[0.02] text-zinc-300"
-                                }`}
-                              >
-                                {tag.label}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
+                    <div className="relative bg-black">
+                      {/* 3px red left bar shown when row is open */}
                       <span
                         aria-hidden="true"
-                        className={`w-10 h-10 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 ${
-                          isHighlighted
-                            ? "border-white bg-white text-[#b3122e]"
-                            : "border-white/20 text-zinc-300"
+                        style={{
+                          transition:
+                            "transform 250ms ease-out, opacity 250ms ease-out",
+                        }}
+                        className={`pointer-events-none absolute top-0 bottom-0 left-0 w-[3px] bg-[#b3122e] origin-top ${
+                          isOpen
+                            ? "scale-y-100 opacity-100"
+                            : "scale-y-0 opacity-0"
                         }`}
+                      />
+
+                      <button
+                        id={triggerId}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => handleToggleMobileRow(service.id)}
+                        className="w-full text-left py-6 pl-4 pr-2 font-normal tracking-normal leading-normal flex items-start justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3122e]"
                       >
-                        <ArrowUpRight
-                          className={`w-4 h-4 transition-transform duration-300 ${
-                            isOpen ? "rotate-[135deg]" : "rotate-0"
-                          }`}
-                        />
-                      </span>
-                    </button>
+                        <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                          <span
+                            className="inline-flex items-center justify-center w-8 h-6 rounded-sm bg-[#b3122e] text-white font-mono font-normal leading-none text-[11px] tracking-[0.12em] mt-1 shrink-0"
+                          >
+                            {service.number}
+                          </span>
 
-                    {/* Expandable Panel */}
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      aria-hidden={!isOpen}
-                      className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
-                      style={{
-                        gridTemplateRows: isOpen ? "1fr" : "0fr",
-                        opacity: isOpen ? 1 : 0,
-                      }}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="pl-8 pr-2 pb-6 pt-1 space-y-4">
-                          <div className="relative w-full max-w-[360px] aspect-[4/3] rounded-xl overflow-hidden bg-black/40 border border-white/20">
-                            {(isOpen || openedMobileIds[service.id]) && (
-                              <img
-                                ref={(el) => {
-                                  if (el && el.complete && el.naturalWidth > 0 && !isDecoded) {
-                                    markImageDecoded(service.id);
-                                  }
-                                }}
-                                src={service.image}
-                                alt={service.imageAlt}
-                                loading="lazy"
-                                decoding="async"
-                                onLoad={() => markImageDecoded(service.id)}
-                                style={{
-                                  ...(service.imagePosition
-                                    ? { objectPosition: service.imagePosition }
-                                    : {}),
-                                  transitionTimingFunction:
-                                    "cubic-bezier(0.16, 1, 0.3, 1)",
-                                }}
-                                className={`w-full h-full object-cover transition-[opacity,transform] duration-500 ${
-                                  isDecoded
-                                    ? "opacity-100 scale-100"
-                                    : "opacity-0 scale-[1.04]"
-                                }`}
-                              />
-                            )}
+                          <div className="min-w-0 flex-1">
+                            <span className="block font-heading uppercase text-white text-[28px] sm:text-3xl leading-[1.02] tracking-[-0.01em] font-normal">
+                              {service.title}
+                            </span>
+
+                            <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+                              {service.tags.map((tag) => (
+                                <span
+                                  key={tag.label}
+                                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-normal leading-normal uppercase tracking-[0.11em] transition-colors duration-200 ${
+                                    tag.isPrice
+                                      ? isOpen
+                                        ? "border-[#b3122e]/70 bg-[#b3122e]/15 text-white"
+                                        : "border-white/25 bg-white/[0.05] text-white"
+                                      : "border-white/15 bg-white/[0.02] text-zinc-300"
+                                  }`}
+                                >
+                                  {tag.label}
+                                </span>
+                              ))}
+                            </div>
                           </div>
+                        </div>
 
-                          <p className="font-sans text-sm text-white/90 leading-relaxed max-w-md">
-                            {service.description}
-                          </p>
+                        <span
+                          aria-hidden="true"
+                          className={`w-10 h-10 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200 ${
+                            isOpen
+                              ? "border-[#b3122e] bg-[#b3122e] text-white"
+                              : "border-white/20 text-zinc-300"
+                          }`}
+                        >
+                          <ArrowUpRight
+                            style={{
+                              transition: "transform 250ms ease-out",
+                            }}
+                            className={`w-4 h-4 ${
+                              isOpen ? "-rotate-45" : "rotate-0"
+                            }`}
+                          />
+                        </span>
+                      </button>
 
-                          <div className="pt-1">
-                            {service.mobileBookAction === "contact-private-jet" ? (
-                              <button
-                                type="button"
-                                tabIndex={isOpen ? 0 : -1}
-                                onClick={() =>
-                                  scrollToSectionById("contact", "Private jet")
-                                }
-                                className="cta-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 bg-white hover:bg-zinc-200 text-black uppercase rounded-sm transition-colors duration-200"
-                              >
-                                <span>Book</span>
-                                <ArrowUpRight className="w-4 h-4" />
-                              </button>
-                            ) : (
-                              <a
-                                href={BOOKING_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                tabIndex={isOpen ? 0 : -1}
-                                className="cta-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 bg-white hover:bg-zinc-200 text-black uppercase rounded-sm transition-colors duration-200"
-                              >
-                                <span>Book</span>
-                                <ArrowUpRight className="w-4 h-4" />
-                              </a>
-                            )}
+                      {/* Expandable Panel (smooth 250ms open/collapse) */}
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        aria-hidden={!isOpen}
+                        className="grid transition-[grid-template-rows,opacity] ease-out"
+                        style={{
+                          gridTemplateRows: isOpen ? "1fr" : "0fr",
+                          opacity: isOpen ? 1 : 0,
+                          transitionDuration: "250ms",
+                        }}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="pl-11 pr-2 pb-6 pt-1 space-y-4">
+                            <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-neutral-900 border border-white/15">
+                              {(isOpen || openedMobileIds[service.id]) && (
+                                <img
+                                  ref={(el) => {
+                                    if (el && el.complete && el.naturalWidth > 0 && !isDecoded) {
+                                      markImageDecoded(service.id);
+                                    }
+                                  }}
+                                  src={service.image}
+                                  alt={service.imageAlt}
+                                  loading="lazy"
+                                  decoding="async"
+                                  onLoad={() => markImageDecoded(service.id)}
+                                  style={{
+                                    ...(service.imagePosition
+                                      ? { objectPosition: service.imagePosition }
+                                      : {}),
+                                    transitionTimingFunction:
+                                      "cubic-bezier(0.16, 1, 0.3, 1)",
+                                  }}
+                                  className={`w-full h-full object-cover transition-[opacity,transform] duration-500 ${
+                                    isDecoded
+                                      ? "opacity-100 scale-100"
+                                      : "opacity-0 scale-[1.04]"
+                                  }`}
+                                />
+                              )}
+                            </div>
+
+                            <p className="font-sans text-sm text-zinc-300 leading-relaxed">
+                              {service.description}
+                            </p>
+
+                            <div className="pt-1">
+                              {service.mobileBookAction === "contact-private-jet" ? (
+                                <button
+                                  type="button"
+                                  tabIndex={isOpen ? 0 : -1}
+                                  onClick={() =>
+                                    scrollToSectionById("contact", "Private jet")
+                                  }
+                                  className="cta-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm transition-colors duration-200"
+                                >
+                                  <span>Book</span>
+                                  <ArrowUpRight className="w-4 h-4" />
+                                </button>
+                              ) : (
+                                <a
+                                  href={BOOKING_URL}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={isOpen ? 0 : -1}
+                                  className="cta-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 bg-[#b3122e] hover:bg-[#8e0e24] text-white uppercase rounded-sm transition-colors duration-200"
+                                >
+                                  <span>Book</span>
+                                  <ArrowUpRight className="w-4 h-4" />
+                                </a>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
                     </div>
                   </ScrollFade>
                 );

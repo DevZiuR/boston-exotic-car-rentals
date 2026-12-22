@@ -14,6 +14,7 @@ const Fleet = lazy(() => import("./pages/Fleet"));
 // Preserved for future re-enabling without deleting code
 const CarDetail = lazy(() => import("./pages/CarDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const DemoChatWidget = lazy(() => import("./components/DemoChatWidget"));
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,9 @@ const App = () => (
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+          </Suspense>
+          <Suspense fallback={null}>
+            <DemoChatWidget />
           </Suspense>
         </SmoothScroll>
       </BrowserRouter>

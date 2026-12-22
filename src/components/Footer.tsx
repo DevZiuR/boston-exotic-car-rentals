@@ -56,9 +56,9 @@ const Footer = () => {
   };
 
   const linkClass =
-    "font-heading uppercase text-[clamp(32px,3.2vw,60px)] leading-[1.12] tracking-[0.01em] font-normal text-white hover:text-[#b3122e] transition-all duration-200 block whitespace-nowrap";
+    "font-heading uppercase text-[clamp(36px,3.7vw,68px)] leading-[1.1] tracking-[0.01em] font-normal text-white hover:text-[#b3122e] transition-all duration-200 block whitespace-nowrap";
   const headingClass =
-    "font-heading text-xs font-normal tracking-[0.2em] text-[#b3122e] uppercase mb-5";
+    "font-heading text-sm sm:text-[15px] font-normal tracking-[0.2em] text-[#b3122e] uppercase mb-5";
 
   return (
     <footer className="bg-[#07070a] text-white pt-[80px] pb-10 overflow-hidden">
@@ -134,7 +134,7 @@ const Footer = () => {
           <img
             src="/images/logo-transparent.png"
             alt="Smoove Luxury Transportation"
-            className="w-[180px] h-auto object-contain"
+            className="w-[220px] sm:w-[240px] h-auto object-contain"
           />
         </RevealOnScroll>
 

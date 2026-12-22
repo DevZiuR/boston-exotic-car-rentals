@@ -9,6 +9,7 @@ interface MarqueeItem {
 const MARQUEE_ITEMS: MarqueeItem[] = [
   { text: "SMOOVE LUXURY TRANSPORTATION" },
   { text: "Premium chauffeurs", serif: true },
+  { text: "NATIONWIDE" },
   { text: "TRI-STATE" },
   { text: "Atlanta", serif: true },
   { text: "MIAMI" },

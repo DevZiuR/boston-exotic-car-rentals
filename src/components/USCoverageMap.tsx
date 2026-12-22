@@ -859,7 +859,7 @@ const USCoverageMap = ({
               style={{ opacity: 0 }}
               filter="url(#smoove-plane-glow)"
             >
-              <g transform="scale(0.92)">
+              <g transform="scale(1.45)">
                 <path
                   d="M 10.5 0 C 8.4 -1.05 4.8 -1.25 1.8 -1.25 L -3.1 -8.6 L -5.2 -8.6 L -2.1 -1.15 L -6.8 -0.95 L -9.1 -3.9 L -10.5 -3.9 L -9.2 0 L -10.5 3.9 L -9.1 3.9 L -6.8 0.95 L -2.1 1.15 L -5.2 8.6 L -3.1 8.6 L 1.8 1.25 C 4.8 1.25 8.4 1.05 10.5 0 Z"
                   fill="#ffffff"
