@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "lenis/dist/lenis.css";
 
 @tailwind base;
@@ -192,14 +192,6 @@ button.cta-btn {
   font-weight: 400;
   font-style: normal !important;
   text-transform: uppercase !important;
-}
-
-/* Hero Italic Serif Accent ("the stars.") */
-.hero-serif-accent {
-  font-family: "Instrument Serif", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 400 !important;
-  text-transform: lowercase !important;
 }
 
 /* Marquee CSS Transform Loop */

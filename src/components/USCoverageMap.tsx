@@ -658,12 +658,12 @@ const USCoverageMap = ({
       />
 
       {/* Inner aspect-matched wrapper so the floating label chip aligns precisely with SVG coordinates */}
-      <div className="relative z-10 w-full max-w-[895px] mx-auto overflow-hidden">
+      <div className="relative z-10 w-full max-w-[1060px] mx-auto overflow-hidden">
         <svg
           viewBox="0 0 975 610"
           role="img"
           aria-label="Interactive map of the United States showing nationwide chauffeur service across all 50 states with featured hubs in Tri-State, Atlanta, and Miami"
-          className="w-full h-auto max-h-[560px] mx-auto block select-none"
+          className="w-full h-auto max-h-[660px] mx-auto block select-none"
         >
           <defs>
             <filter id="smoove-crimson-glow" x="-30%" y="-30%" width="160%" height="160%">

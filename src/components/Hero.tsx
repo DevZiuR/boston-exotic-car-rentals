@@ -156,7 +156,7 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
       {/* Main Content — shifted slightly left & down for clear breathing room from her raised hand */}
       <div className="relative z-10 w-full px-5 sm:px-8 md:pl-[40px] lg:pl-[48px] md:pr-8 md:mt-10 lg:mt-12 text-left flex flex-col items-start">
         <div className="flex flex-col items-start w-full max-w-full overflow-hidden">
-          {/* H1: Condensed Bold Uppercase + Italic Serif Accent */}
+          {/* H1: Condensed Bold Uppercase */}
           <h1 className="text-left text-[clamp(2.35rem,10.2vw,3.9rem)] sm:text-[clamp(3.6rem,7.8vw,6.8rem)] lg:text-[clamp(4.4rem,7.4vw,7.6rem)] leading-[1.0] mb-5 md:mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-full">
             <span
               style={revealStyle(0)}
@@ -166,9 +166,9 @@ const Hero = forwardRef<HTMLElement>((_props, ref) => {
             </span>
             <span
               style={revealStyle(120)}
-              className="block hero-serif-accent text-[#b3122e] text-[1.16em] leading-[0.98] tracking-[-0.01em] whitespace-nowrap mt-0.5"
+              className="block font-heading font-bold uppercase text-[#b3122e] tracking-[0.01em] leading-[1.0] whitespace-nowrap"
             >
-              the stars.
+              THE STARS.
             </span>
           </h1>
 
