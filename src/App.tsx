@@ -14,7 +14,8 @@ const Fleet = lazy(() => import("./pages/Fleet"));
 // Preserved for future re-enabling without deleting code
 const CarDetail = lazy(() => import("./pages/CarDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const DemoChatWidget = lazy(() => import("./components/DemoChatWidget"));
+// Hidden for now — uncomment to re-enable the Smoove Concierge demo chat widget
+// const DemoChatWidget = lazy(() => import("./components/DemoChatWidget"));
 
 const queryClient = new QueryClient();
 
@@ -38,9 +39,11 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          {/* Hidden for now — uncomment to re-enable the Smoove Concierge demo chat widget
           <Suspense fallback={null}>
             <DemoChatWidget />
           </Suspense>
+          */}
         </SmoothScroll>
       </BrowserRouter>
     </TooltipProvider>

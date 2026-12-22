@@ -56,14 +56,14 @@ const NationwideCoverage = () => {
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Single Big Centered Headline */}
-        <ScrollFade delayMs={0} durationMs={650} distancePx={24} className="text-center mb-10 md:mb-12">
+        <ScrollFade delayMs={0} durationMs={650} distancePx={24} className="text-center mb-6 sm:mb-10 md:mb-12">
           <h2 className="font-heading uppercase text-white text-5xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[0.95] tracking-[-0.02em]">
             NATIONWIDE.
           </h2>
         </ScrollFade>
 
-        {/* Open Full-Width Panoramic US Map */}
-        <ScrollFade delayMs={100} durationMs={750} distancePx={28} scaleFrom={0.98}>
+        {/* Open Full-Width Panoramic US Map (edge-to-edge on mobile) */}
+        <ScrollFade delayMs={100} durationMs={750} distancePx={28} scaleFrom={0.98} className="-mx-4 sm:mx-0">
           <USCoverageMap
             onSelectState={handleSelectState}
             onSelectPin={handleSelectPin}

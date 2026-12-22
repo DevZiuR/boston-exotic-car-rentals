@@ -124,6 +124,7 @@ const USCoverageMap = ({
   const [activeTarget, setActiveTarget] = useState<ActiveTarget | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
   const flightPathRef = useRef<SVGPathElement>(null);
   const trailGlowRef = useRef<SVGPathElement>(null);
   const trailCoreRef = useRef<SVGPathElement>(null);
@@ -214,6 +215,15 @@ const USCoverageMap = ({
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // On mobile, start scrolled to the right so Tri-State, Atlanta & Miami hubs are visible right away
+  useEffect(() => {
+    const el = mobileScrollRef.current;
+    if (!el || typeof window === "undefined") return;
+    if (window.innerWidth < 640 && el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = el.scrollWidth - el.clientWidth;
+    }
   }, []);
 
   // Pause animations when the map scrolls off-screen
@@ -657,14 +667,20 @@ const USCoverageMap = ({
         }}
       />
 
-      {/* Inner aspect-matched wrapper so the floating label chip aligns precisely with SVG coordinates */}
-      <div className="relative z-10 w-full max-w-[1060px] mx-auto overflow-hidden">
-        <svg
-          viewBox="0 0 975 610"
-          role="img"
-          aria-label="Interactive map of the United States showing nationwide chauffeur service across all 50 states with featured hubs in Tri-State, Atlanta, and Miami"
-          className="w-full h-auto max-h-[660px] mx-auto block select-none"
-        >
+      {/* Horizontal touch-scroll viewport on mobile so states and hubs are much larger */}
+      <div
+        ref={mobileScrollRef}
+        className="relative z-10 w-full overflow-x-auto sm:overflow-visible scrollbar-none"
+        style={{ WebkitOverflowScrolling: "touch" }}
+      >
+        {/* Inner aspect-matched wrapper so the floating label chip aligns precisely with SVG coordinates */}
+        <div className="relative w-[600px] sm:w-full max-w-[1060px] mx-auto overflow-hidden">
+          <svg
+            viewBox="0 0 975 610"
+            role="img"
+            aria-label="Interactive map of the United States showing nationwide chauffeur service across all 50 states with featured hubs in Tri-State, Atlanta, and Miami"
+            className="w-full h-auto max-h-[660px] mx-auto block select-none"
+          >
           <defs>
             <filter id="smoove-crimson-glow" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="3" result="blur" />
@@ -987,7 +1003,13 @@ const USCoverageMap = ({
             </button>
           </div>
         )}
+        </div>
       </div>
+
+      {/* Subtle swipe hint on mobile */}
+      <p className="sm:hidden mt-3 text-center font-sans text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+        Swipe map to explore all 50 states
+      </p>
 
       {/* Screen-reader live announcement on arrival */}
       <div className="sr-only" aria-live="polite">
